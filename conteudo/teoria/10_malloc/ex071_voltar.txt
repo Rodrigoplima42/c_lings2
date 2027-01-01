@@ -1,0 +1,28 @@
+O que um free errado faz
+
+free recua até onde deveria estar o cabeçalho e acredita no que lê. Se o
+endereço não veio do malloc, lê qualquer coisa.
+
+    int v[] = {10, 20, 30, 40};
+    int *dados = v + 2;
+    printf("%d\n", dados[-1]);          // 20
+    printf("%d\n", *(dados - 1));       // 20
+
+Um índice negativo é permitido, desde que continue dentro do mesmo array. É o
+mesmo que o nosso cabecalho faz, com blocos no lugar de int.
+
+Os erros comuns, vistos por dentro:
+
+- free de uma variável comum: o "cabeçalho" é outra variável
+- free(p + 1): recua menos do que devia, e lê metade da etiqueta
+- escrever além do fim: estraga a etiqueta do bloco seguinte, e a queda só vem
+  no free dele
+
+O último explica mensagens como "free(): invalid size", que aparecem longe do
+defeito. A glibc confere a etiqueta antes de usá-la, e para o programa se algo
+não faz sentido.
+
+Por que NULL é aceito? Assim ninguém precisa de um if antes de cada free.
+
+Onde se erra: (Bloco *)(dados - 1). O gcc deixa somar em um void *, e anda 1
+byte só.

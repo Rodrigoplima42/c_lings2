@@ -1,0 +1,23 @@
+Carga
+
+A carga de uma tabela é o número de itens dividido pelo de baldes. Com carga
+1, cada lista tem um item em média, e achar qualquer um leva um ou dois
+passos, sejam mil itens ou um milhão. Com carga 100, são uns cinquenta passos.
+
+Por isso a tabela dobra quando a carga passa de um limite, perto de 0,75:
+
+    int itens = 7, baldes = 8;
+    bool cheia = itens * 4 > baldes * 3;     // 7/8 > 3/4, sem usar double
+    printf("%d\n", cheia);     // 1
+
+Como no vetor, dobrar faz as mudanças ficarem raras, e a média continua baixa.
+
+Guardar o hash completo dentro de cada item economiza trabalho: na mudança,
+basta um novo %, sem ler os textos de novo.
+
+    unsigned hash = 2937;
+    printf("%u %u\n", hash % 8, hash % 16);     // 1 9
+
+Onde se erra: a mudança demora, e acontece no meio de um guardar qualquer. Em
+um jogo ou em um servidor, essa pausa pode incomodar. O Redis resolve mudando
+um pouco por vez, com as duas tabelas vivas ao mesmo tempo.

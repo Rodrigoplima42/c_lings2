@@ -1,0 +1,7 @@
+Um relógio pode dar quantas voltas quiser, e continua marcando uma hora válida. Um int
+não é um relógio: depois do último número, não há nada combinado.
+~
+Os tipos sem sinal são os relógios do C. E ainda há um ganho: o resultado nunca é
+negativo, e pode ir direto para uma posição com %.
+~
+Troque int por unsigned nos dois lugares: no que a função devolve e em h.

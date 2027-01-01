@@ -1,0 +1,35 @@
+Funções que não servem para threads
+
+Muitas funções antigas da biblioteca devolvem um espaço interno, dividido por
+todos: strtok, localtime, strerror. Elas são de antes das threads. Quase todas
+têm uma irmã com _r no fim, em que o espaço é de quem chama:
+
+    char frase[] = "a,b,c", *resto;
+    char *um = strtok_r(frase, ",", &resto);
+    char *dois = strtok_r(NULL, ",", &resto);
+    printf("%s %s %s\n", um, dois, resto);     // a b c
+
+O r é de reentrante: pode ser chamada de novo antes de a primeira terminar.
+
+_Thread_local dá a cada thread a sua cópia da variável. É assim que o errno
+funciona. Uma nova thread recebe o valor inicial, e não o da que a criou:
+
+    static _Thread_local int meu = 1;
+
+    static void *olhar(void *dado) {
+        *(int *)dado = meu;
+        return NULL;
+    }
+
+    meu = 50;
+    int visto;
+    pthread_t t;
+    pthread_create(&t, NULL, olhar, &visto);
+    pthread_join(t, NULL);
+    printf("%d %d\n", meu, visto);     // 50 1
+
+Em uma função nova, prefira receber o destino como parâmetro. Assim o problema
+nem existe.
+
+Onde se erra: chamar formatar duas vezes no mesmo printf. Mesmo com uma thread
+só, os dois endereços são o mesmo, e o segundo texto aparece duas vezes.

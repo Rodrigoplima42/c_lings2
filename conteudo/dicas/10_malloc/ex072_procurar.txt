@@ -1,0 +1,7 @@
+A primeira vaga livre do estacionamento pode ser de moto. O carro que entra nela amassa
+o vizinho.
+~
+São duas condições, que precisam valer juntas: livre, e com tamanho pelo menos igual ao
+pedido. Junte com &&.
+~
+Fica: if (b->livre && b->tamanho >= tamanho) return b;

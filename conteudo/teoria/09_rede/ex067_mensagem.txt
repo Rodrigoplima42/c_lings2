@@ -1,0 +1,33 @@
+Um fluxo, e não pacotes
+
+Dois write podem chegar em um read só, e um write pode chegar em vários. O TCP
+garante a ordem e que nada se perde, e mais nada. Quem separa as mensagens é o
+programa, e há dois jeitos:
+
+- mandar o tamanho antes, como aqui. É simples e serve para qualquer dado
+- usar um separador, como o fim de linha. É legível, mas o texto não pode
+  conter o separador
+
+O protocolo da web usa os dois: linhas no cabeçalho, e um tamanho para o
+corpo.
+
+Separar por linhas é procurar o '\n' no que já chegou:
+
+    const char *chegou = "GET /\nHost: a\n";
+    const char *fim = strchr(chegou, '\n');
+    printf("%td\n", fim - chegou);     // 5
+
+Um programa completo junta aqui o laço do ler_tudo: mesmo pedindo 7 bytes, o
+read pode trazer 3. Em um socketpair, com mensagens curtas, isso não acontece.
+Na rede, acontece.
+
+Um byte só permite mensagens de até 255. Com 4 bytes, na ordem da rede, vai-se
+até 4 GB:
+
+    printf("%u\n", ntohl(htonl(300)));     // 300
+
+Mas confira o número antes de dar um malloc com ele: quem está do outro lado
+pode mandar o que quiser.
+
+Onde se erra: testar no próprio computador, em que cada write costuma chegar
+inteiro. O defeito só aparece longe.

@@ -1,0 +1,9 @@
+Pense em um dedo apontando para uma lista na parede. Uma coisa é não poder riscar a
+lista; outra é não poder mover o dedo. São duas proibições diferentes, e aqui a segunda
+atrapalha.
+~
+Leia de trás para a frente, a partir do nome. Em int *const p, "p é const, um ponteiro
+para int": o dedo está preso. Em const int *p, "p é um ponteiro para int const": o dedo
+anda, e a lista não muda.
+~
+Tire o const que está depois do asterisco: const int *p = numeros

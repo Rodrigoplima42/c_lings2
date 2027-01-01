@@ -1,0 +1,30 @@
+Arredondar para cima
+
+A conta vale para qualquer múltiplo:
+
+    static size_t subir(size_t n, size_t passo) {
+        return (n + passo - 1) / passo * passo;
+    }
+
+    printf("%zu %zu %zu\n", subir(1, 4), subir(4, 4), subir(5, 4));     // 4 4 8
+
+Quando o passo é uma potência de 2, usa-se muito uma versão com bits. Os
+múltiplos de 8 são os que terminam em 000 no binário, então basta apagar os
+três últimos:
+
+    size_t n = 13;
+    printf("%zu\n", (n + 7) & ~(size_t)7);     // 16
+
+Você vai encontrar essa linha em todo alocador de memória.
+
+O alinhamento que serve para qualquer tipo comum tem nome: max_align_t. Nos
+computadores de hoje ele é 16, e o malloc sempre devolve um endereço múltiplo
+dele.
+
+    printf("%zu\n", _Alignof(max_align_t));     // 16
+
+alignas, usado no exercício, obriga uma variável a começar em um múltiplo do
+número dado.
+
+Onde se erra: alinhar só o tamanho, e não o começo. Se a memória base já
+começa torta, tudo o que sai dela também fica.

@@ -1,0 +1,33 @@
+Conferências que custam zero
+
+O _Static_assert roda na compilação e não deixa nada no programa. Serve para o
+que precisa ser verdade para o código funcionar:
+
+    _Static_assert(sizeof(int) >= 4, "este programa supoe int de 32 bits");
+    _Static_assert(CHAR_BIT == 8, "byte de 8 bits");
+
+    enum { AZUL, VERDE, CORES };
+
+    static const char *const cores[] = {"azul", "verde"};
+
+    _Static_assert(sizeof cores / sizeof cores[0] == CORES, "falta uma cor");
+
+    printf("%s\n", cores[VERDE]);     // verde
+
+A última é muito útil: se alguém acrescentar uma cor ao enum e esquecer o
+nome, o programa nem compila.
+
+O packed tem um preço. O campo tamanho fica em um endereço torto, e um
+ponteiro comum para ele não é confiável. Ler c.tamanho é seguro, porque o gcc
+sabe. Já guardar &c.tamanho em um uint32_t * não é.
+
+Uma alternativa sem atributo é ler byte a byte:
+
+    const unsigned char b[] = {10, 1, 0, 0};
+    uint32_t n = b[0] | b[1] << 8 | b[2] << 16 | (uint32_t)b[3] << 24;
+    printf("%u\n", n);     // 266
+
+Ela funciona em qualquer computador, seja qual for a ordem dos bytes dele.
+
+Onde se erra: pôr packed em tudo para economizar. Fica mais lento. Troque a
+ordem dos campos antes.

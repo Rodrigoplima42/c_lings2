@@ -1,0 +1,7 @@
+Quem decorou que a porta está fechada não olha mais para ela, e não vê quando alguém a
+abre.
+~
+Uma palavra antes do tipo diz ao compilador: "leia de novo, toda vez, da memória". É
+volatile. E há um tipo feito para variáveis que um sinal muda, sig_atomic_t.
+~
+Fica: static volatile sig_atomic_t parar = 0;

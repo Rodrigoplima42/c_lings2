@@ -1,0 +1,29 @@
+O array flexível
+
+O último campo de um struct pode ser um array sem tamanho. Ele não ocupa nada
+no sizeof, e começa onde o struct acaba:
+
+    typedef struct {
+        int quantos;
+        int notas[];
+    } Turma;
+
+    Turma *t = malloc(sizeof *t + 3 * sizeof t->notas[0]);
+    t->quantos = 3;
+    for (int i = 0; i < t->quantos; i++) t->notas[i] = 10 - i;
+    printf("%zu %d\n", sizeof(Turma), t->notas[2]);     // 4 8
+    free(t);
+
+A outra opção seria um campo char *texto e dois malloc. Com o array
+flexível:
+
+- há um malloc e um free, e nenhum risco de esquecer o segundo
+- os dados ficam juntos na memória, o que é mais rápido de ler
+
+O preço: o objeto não pode ser copiado com =, que levaria só a parte fixa, e
+mudar de tamanho pede realloc, que pode mudar o endereço do objeto todo.
+
+Em código antigo você vai ver char texto[1] ou texto[0] com o mesmo fim. São
+truques de antes de 1999.
+
+Onde se erra: pôr outro campo depois dele. Só vale no último lugar.

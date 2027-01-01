@@ -1,0 +1,29 @@
+Listas intrusivas
+
+A lista comum tem um nó que aponta para o dado. Na intrusiva, o nó mora dentro
+do dado. As vantagens:
+
+- nenhum malloc para entrar na lista
+- o mesmo objeto pode estar em várias listas, com um elo para cada uma
+- quem já tem o objeto pode tirá-lo sem procurar
+
+O kernel do Linux usa isso em toda parte, com uma macro chamada container_of:
+
+    #define CONTEUDO(ptr, tipo, campo) \
+        ((tipo *)((char *)(ptr) - offsetof(tipo, campo)))
+
+    typedef struct {
+        int id;
+        double peso;
+    } Caixa;
+
+    Caixa c = {.id = 7, .peso = 2.5};
+    double *p = &c.peso;
+    printf("%d\n", CONTEUDO(p, Caixa, peso)->id);     // 7
+
+Se o elo fosse o primeiro campo, a distância seria 0 e a conversão direta
+funcionaria. O C garante que não há buraco antes do primeiro campo. Mas basta
+alguém mudar a ordem para tudo quebrar, e a macro não sofre com isso.
+
+Onde se erra: usar a macro em um elo que não está dentro de um objeto desse
+tipo, como a cabeça da lista. Ela devolve um endereço sem sentido, sem avisar.

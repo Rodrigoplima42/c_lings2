@@ -1,0 +1,28 @@
+A regra dos apelidos
+
+Dois ponteiros para o mesmo lugar são apelidos (aliases) um do outro. O C
+garante que um int * e um float * nunca são, e o gcc confia nisso com -O2:
+
+    // errado: o gcc pode devolver 1, mesmo que f aponte para i
+    int f(int *i, float *f) { *i = 1; *f = 0; return *i; }
+
+Ele já sabe que *i vale 1 e não lê de novo.
+
+O memcpy parece lento, mas não é. Para um tamanho fixo e pequeno, o gcc o
+troca por uma instrução só:
+
+    double d = 1.0;
+    uint64_t u;
+    memcpy(&u, &d, sizeof u);
+    printf("%llx\n", (unsigned long long)u);     // 3ff0000000000000
+
+Há duas exceções à regra:
+
+- char * e unsigned char * podem olhar para qualquer coisa
+- em C, uma union também pode: escreve-se um campo e lê-se o outro
+
+Os bits de um float são o sinal, o expoente e a fração. Conhecê-los permite
+comparar, arredondar e compactar números de um jeito que o * e o + não fazem.
+
+Onde se erra: usar -fno-strict-aliasing para calar o aviso. Funciona, mas o
+código só vale para quem lembrar da opção. O kernel do Linux faz essa escolha.

@@ -1,0 +1,30 @@
+O bom uso do goto
+
+O goto tem má fama, e com razão, quando pula para todo lado. Em C, há um uso
+que quase todos aceitam: pular para a frente, até a limpeza no fim da função.
+
+    static int somar_arquivo(const char *caminho) {
+        int total = -1;
+        FILE *arquivo = fopen(caminho, "r");
+        if (arquivo == NULL) goto fim;
+        total = 0;
+        for (int n; fscanf(arquivo, "%d", &n) == 1;) total += n;
+    fim:
+        if (arquivo != NULL) fclose(arquivo);
+        return total;
+    }
+
+    printf("%d\n", somar_arquivo("nao_existe.txt"));     // -1
+
+O que faz isso funcionar:
+
+- todos os recursos começam com NULL, e free(NULL) não faz nada
+- a resposta começa com o valor de erro, e só muda quando tudo deu certo
+- a limpeza desfaz na ordem contrária
+
+O kernel do Linux tem milhares de goto assim. O gcc e o clang oferecem também
+o atributo cleanup, que chama uma função sua quando a variável some, e o C
+ainda discute um comando defer.
+
+Onde se erra: pular por cima da criação de uma variável e usá-la na limpeza.
+Ela teria lixo. Declare tudo antes do primeiro goto.

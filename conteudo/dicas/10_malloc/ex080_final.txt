@@ -1,0 +1,9 @@
+As duas funções que faltam chamar já estão prontas, logo acima. Você fez as três peças:
+a 5 corta, a 6 junta com a direita, e a 7 olha para a esquerda.
+~
+Em pedir, sem cortar, cada palavra leva uma área inteira de 64 KB. Em devolver, sem
+juntar, os pedaços cortados nunca voltam a ser um só. Cuidado com o primeiro bloco, que
+não tem anterior.
+~
+Em pedir: dividir(b, tamanho); e em devolver: juntar(b); e depois if (b->anterior !=
+NULL) juntar(b->anterior);

@@ -1,0 +1,7 @@
+O mesmo desenho de bits pode ser lido como 195 ou como -61, conforme a régua. A régua do
+char, aqui, tem metade para baixo do zero.
+~
+Alguém notou o problema e pôs um if que joga os negativos na posição 0. Isso só o
+esconde. O certo é ler o byte com a régua que não tem sinal, antes de virar int.
+~
+Converta antes de guardar: (unsigned char)*texto

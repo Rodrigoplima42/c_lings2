@@ -1,0 +1,7 @@
+"Guarde a mala no quarto atual e mude de quarto." Se as duas ordens são dadas ao mesmo
+tempo, a mala pode ir para o quarto velho ou para o novo.
+~
+O compilador escolhe livremente se olha o i dos colchetes antes ou depois do i++. Quando
+há um ponto e vírgula entre as duas coisas, a ordem fica garantida.
+~
+Duas linhas: numeros[i] = i; e depois i++;

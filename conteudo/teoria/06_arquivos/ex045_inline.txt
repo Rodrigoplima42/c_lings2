@@ -1,0 +1,28 @@
+O que inline quer dizer
+
+Parece uma ordem para copiar a função no lugar da chamada. Não é: o
+compilador decide isso sozinho, com ou sem a palavra. Em C, inline muda
+outra coisa, que é onde a função existe.
+
+- int f() {...}: uma versão, visível para todos. No .h, dá "multiple definition"
+- inline int f() {...}: serve só para colar. Se o gcc não quiser colar, ele
+  procura uma versão comum, que alguém precisa ter criado
+- static inline int f() {...}: cada .c tem a sua. Sempre funciona
+
+Por isso, no .h, use sempre a terceira:
+
+    static inline int limitar(int n, int min, int max) {
+        return n < min ? min : n > max ? max : n;
+    }
+
+    printf("%d %d\n", limitar(150, 0, 100), limitar(-5, 0, 100));     // 100 0
+
+Se o gcc decidir não colar, pode haver uma cópia em cada .c. São poucos bytes,
+e o ligador costuma dar conta.
+
+O erro do inline sozinho é traiçoeiro: com -O2, a função é colada e tudo
+funciona. Sem otimização, o ligador não acha a função. Em C++, a regra é
+outra, e inline sozinho funciona.
+
+Onde se erra: pôr funções grandes no .h. Cada .c as compila de novo, e tudo
+demora mais para compilar.

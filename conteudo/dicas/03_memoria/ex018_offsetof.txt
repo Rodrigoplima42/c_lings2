@@ -1,0 +1,8 @@
+Quem mede a casa somando só os cômodos esquece as paredes. Entre letra e largura há
+bytes que não são de ninguém.
+~
+Não conte: pergunte. A macro offsetof, de <stddef.h>, recebe o tipo e o nome do campo e
+devolve a posição. Por exemplo, offsetof(Data, mes).
+~
+As linhas ficam: {"largura", offsetof(Tecla, largura)}, e {"altura", offsetof(Tecla,
+altura)},

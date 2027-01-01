@@ -1,0 +1,7 @@
+O recado está em um quadro que qualquer um pode apagar. Quem quer o recado copia antes
+de chamar mais gente para a sala.
+~
+Entre a falha do open e a leitura do errno não pode haver nenhuma chamada. Nem um
+printf: ele também usa o sistema.
+~
+Troque as duas linhas de lugar: primeiro int motivo = errno; e depois anotar();

@@ -1,0 +1,8 @@
+Em uma empresa em que o chefe é sempre o mais novo, a vaga aberta vai para o mais novo
+dos dois vices. Se for para o outro, ele passa a mandar em alguém mais novo que ele.
+~
+Há duas perguntas, nesta ordem: o filho da direita existe? E é menor que o da esquerda?
+Existe se a posição dele for menor que *quantos. Junte as duas com &&.
+~
+Fica: int filho = direita < *quantos && heap[direita] < heap[esquerda] ? direita :
+esquerda;

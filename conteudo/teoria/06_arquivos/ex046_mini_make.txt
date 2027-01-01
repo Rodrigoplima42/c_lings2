@@ -1,0 +1,31 @@
+make e Makefile
+
+Com muitos arquivos, recompilar tudo a cada mudança é lento. O make lê um
+arquivo chamado Makefile, com regras desta forma:
+
+    $ cat Makefile
+    programa: conta.o main.o
+            gcc conta.o main.o -o programa
+
+    $ cat Makefile
+    conta.o: conta.c conta.h
+            gcc -c conta.c
+
+Antes dos dois pontos vai o resultado, e depois, do que ele depende. Embaixo
+fica o comando que o faz, com um Tab de verdade no começo, e não espaços.
+
+Para cada regra, o make faz a pergunta do exercício, começando pelo fim da
+corrente. Mudou conta.c? Refaz conta.o. Agora conta.o é mais novo que
+programa? Refaz programa. O main.o nem é tocado.
+
+A data de um arquivo vem do stat, que também diz o tamanho e as permissões:
+
+    struct stat s;
+    int fd = open("nota.txt", O_CREAT | O_WRONLY, 0644);
+    if (write(fd, "oito", 4) == 4) fstat(fd, &s);
+    close(fd);
+    printf("%ld\n", (long)s.st_size);     // 4
+
+Onde se erra: esquecer um .h nas dependências. Você muda o struct, o make acha
+que está tudo em dia, e dois .o passam a discordar sobre o tamanho dele. O gcc
+escreve essa lista por você, com a opção -MMD.

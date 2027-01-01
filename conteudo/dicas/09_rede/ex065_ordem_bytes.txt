@@ -1,0 +1,8 @@
+Nos Estados Unidos, 3/12 é 12 de março. Os dois lados precisam combinar a ordem, ou a
+data chega trocada.
+~
+Há quatro funções com nomes curtos. htons quer dizer "host to network short": deste
+computador (host) para a rede (network), um número de 16 bits (short). A última linha do
+main usa a da volta.
+~
+Fica: e.sin_port = htons(porta);

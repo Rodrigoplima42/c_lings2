@@ -1,0 +1,27 @@
+O que é uma matriz por dentro
+
+int m[2][3] são seis int seguidos. m[1][2] é "pule 1 linha de 3 e mais 2":
+
+    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int (*linha)[3] = m;
+    printf("%zu %zu\n", sizeof m, sizeof *linha);     // 24 12
+    linha++;
+    printf("%d\n", (*linha)[0]);                      // 4
+
+Somar 1 a linha pula 12 bytes, porque o que ela aponta é um array de 3.
+
+Um int ** serve para outra coisa: um array de ponteiros, cada um para a sua
+linha, que pode estar em qualquer lugar e ter qualquer tamanho. Os dois se
+usam com m[i][j], e daí a confusão.
+
+Como parâmetro, int m[][3] e int (*m)[3] são a mesma coisa. Se o número de
+colunas só se sabe na hora, ele pode vir antes:
+
+    static int canto(int linhas, int colunas, int m[linhas][colunas]) {
+        return m[linhas - 1][colunas - 1];
+    }
+
+    printf("%d\n", canto(2, 3, m));     // 6
+
+Onde se erra: converter com (int **)tabela. Compila, e a função usa o número 1
+como se fosse um endereço.

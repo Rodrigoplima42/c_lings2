@@ -1,0 +1,7 @@
+Para empurrar uma fila de livros uma casa para a direita, começa-se pelo último. Quem
+começa pelo primeiro põe um livro em cima do outro.
+~
+O memcpy copia na ordem que achar mais rápida, e pode ser a errada. Existe uma função
+irmã, com os mesmos parâmetros, que primeiro olha para que lado precisa ir.
+~
+Troque memcpy por memmove. O resto da linha continua igual.

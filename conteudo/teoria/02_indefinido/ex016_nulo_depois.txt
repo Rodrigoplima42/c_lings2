@@ -1,0 +1,30 @@
+Quando o compilador apaga a sua conferência
+
+Aqui o programa cai, o que até é bom. Em outros casos é pior. O raciocínio do
+gcc com -O2 é este:
+
+- a linha lista->quantos usou o ponteiro
+- usar um ponteiro nulo é indefinido, então ele não é nulo
+- logo, o if (lista == NULL) nunca é verdade, e pode ser apagado
+
+Em 2009, isso abriu uma falha de segurança no kernel do Linux. A conferência
+estava escrita no código, mas não existia no programa pronto.
+
+O costume que evita isso é conferir logo na entrada, antes de tudo:
+
+    typedef struct {
+        const char *nome;
+    } Pessoa;
+
+    static const char *nome_de(const Pessoa *p) {
+        if (p == NULL || p->nome == NULL) return "ninguém";
+        return p->nome;
+    }
+
+    printf("%s\n", nome_de(NULL));                     // ninguém
+    printf("%s\n", nome_de(&(Pessoa){.nome = "Ana"})); // Ana
+
+O || ajuda: se p é nulo, a parte da direita nem é olhada.
+
+Onde se erra: conferir em toda função, sem saber por quê. Decida quem pode
+receber NULL e escreva isso no comentário da função.

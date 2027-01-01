@@ -1,0 +1,7 @@
+Um cartaz que diz "há um bebedouro no 2º andar" pode ser colado em todo lugar. O
+bebedouro, não: ele é um só.
+~
+O .h é o cartaz. Uma declaração com extern diz "esta variável existe em algum lugar",
+sem criar nada. A criação, com o valor, já está em placar.c.
+~
+No .h, a linha fica: extern int pontos;

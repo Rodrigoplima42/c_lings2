@@ -1,0 +1,27 @@
+Pipes
+
+pipe devolve dois descritores. O que se escreve em [1] sai em [0], na mesma
+ordem:
+
+    int c[2];
+    if (pipe(c) == -1) return 1;
+    if (write(c[1], "abc", 3) != 3) return 1;
+    close(c[1]);
+    char t[8] = "";
+    ssize_t a = read(c[0], t, 8);
+    ssize_t b = read(c[0], t + 3, 4);
+    printf("%zd %zd %s\n", a, b, t);     // 3 0 abc
+    close(c[0]);
+
+O segundo read devolveu 0, que quer dizer "acabou". Isso só acontece porque
+não sobrou ninguém para escrever. Se sobrasse, o read ficaria esperando.
+
+A regra: cada processo fecha, logo no começo, as pontas que não vai usar.
+
+O cano tem um tamanho, uns 64 KB. Cheio, ele faz quem escreve esperar. E
+escrever em um cano que ninguém mais lê manda ao programa o sinal SIGPIPE, que
+o encerra. É o que para o "yes" em: yes | head -1.
+
+Onde se erra: esperar o filho com waitpid antes de ler tudo. Se ele escrever
+mais do que cabe no cano, fica parado esperando você ler, e você, esperando
+ele sair.

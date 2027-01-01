@@ -1,0 +1,31 @@
+restrict: a promessa de que não há nada em comum
+
+O protótipo do memcpy tem uma palavra que quase ninguém nota:
+
+    // errado: é só o protótipo
+    void *memcpy(void *restrict destino, const void *restrict origem, size_t n);
+
+restrict diz ao compilador: "durante esta função, só chego a esses dados por
+este ponteiro". Quem chama é que precisa cumprir. Em troca, o compilador pode
+copiar vários de uma vez, em qualquer ordem.
+
+Você pode usar a palavra nas suas funções:
+
+    static void somar(int n, int *restrict a, const int *restrict b) {
+        for (int i = 0; i < n; i++) a[i] += b[i];
+    }
+
+    int a[3] = {1, 2, 3}, b[3] = {10, 20, 30};
+    somar(3, a, b);
+    printf("%d\n", a[2]);     // 33
+
+Sem restrict, o gcc teria de supor que mudar a[0] pode mudar b[1].
+
+O memmove cobra um pouco mais, porque compara os endereços antes:
+
+    char texto[] = "abcdef";
+    memmove(texto + 1, texto, 5);
+    printf("%s\n", texto);     // aabcde
+
+Onde se erra: o memcpy com sobreposição costuma funcionar no seu computador.
+Uma atualização da biblioteca já quebrou programas assim.

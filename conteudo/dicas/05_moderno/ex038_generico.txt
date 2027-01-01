@@ -1,0 +1,7 @@
+É uma recepção com uma placa para cada tipo de visitante. Chegou um double, e não há
+placa para ele. A função que o atende já existe.
+~
+Cada linha da lista é tipo: função, e termina com vírgula. Como é uma macro, termina
+também com a barra que emenda na linha seguinte.
+~
+Depois da linha do int, acrescente: double: de_double, \

@@ -1,0 +1,7 @@
+Quem demole uma casa não começa pela escada, se ainda tem gente para buscar nos andares
+de cima.
+~
+Os endereços dos filhos moram dentro do nó. Depois do free, o nó não pode mais ser lido.
+Então os filhos vão primeiro, e o nó por último.
+~
+Leve a linha free(no); para baixo das duas chamadas de liberar.

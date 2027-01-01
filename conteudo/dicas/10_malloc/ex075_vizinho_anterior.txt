@@ -1,0 +1,7 @@
+Quem muda para o quarto do meio deveria derrubar as duas paredes, e não só a da direita.
+~
+juntar(x) já sabe juntar x com o da direita de x. Visto do vizinho da esquerda, o da
+direita é você. Então é a mesma função, chamada para outro bloco. Cuidado: o primeiro
+não tem anterior.
+~
+Fica: if (b->anterior != NULL) juntar(b->anterior);

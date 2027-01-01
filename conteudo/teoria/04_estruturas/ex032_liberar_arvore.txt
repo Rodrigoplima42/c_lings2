@@ -1,0 +1,35 @@
+As três ordens
+
+Há três jeitos de percorrer uma árvore, conforme a hora de visitar o nó:
+
+- antes dos filhos: para copiar a árvore ou imprimir pastas
+- entre eles: para ver os valores em ordem
+- depois deles: para liberar, ou para somar tamanhos de pastas
+
+Em uma lista ligada, o mesmo cuidado pede uma variável a mais:
+
+    typedef struct Elo {
+        struct Elo *proximo;
+    } Elo;
+
+    Elo *lista = NULL;
+    for (int i = 0; i < 3; i++) {
+        Elo *novo = malloc(sizeof *novo);
+        novo->proximo = lista;
+        lista = novo;
+    }
+    int quantos = 0;
+    while (lista != NULL) {
+        Elo *proximo = lista->proximo;     // antes do free
+        free(lista);
+        lista = proximo;
+        quantos++;
+    }
+    printf("%d\n", quantos);     // 3
+
+A recursão gasta pilha a cada andar. Em uma árvore bem distribuída são poucos.
+Em uma lista de um milhão de itens, uma função recursiva encheria a pilha, e
+por isso ali se usa um laço.
+
+Onde se erra: em um programa comum, ler logo depois do free costuma funcionar,
+porque ninguém mexeu ali ainda. O defeito fica escondido até o pior momento.

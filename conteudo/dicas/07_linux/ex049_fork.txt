@@ -1,0 +1,7 @@
+Uma pessoa vira duas, com a mesma lista de tarefas na mão. Uma faz só a primeira, mas
+ninguém lhe disse para ir embora depois.
+~
+O if (pid == 0) só diz por onde o filho entra. Quando o bloco acaba, ele continua para
+baixo como qualquer programa. Ele precisa encerrar a si mesmo.
+~
+No fim do bloco do filho: _exit(0);

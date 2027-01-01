@@ -1,0 +1,33 @@
+Atômicos
+
+O processador tem instruções que leem, mudam e escrevem de uma vez. O C as
+oferece em <stdatomic.h>:
+
+    atomic_int n = 5;
+    int antes = atomic_fetch_add(&n, 3);
+    printf("%d %d\n", antes, atomic_load(&n));     // 5 8
+
+Em uma variável atômica, n++ e n += 3 também são uma operação só. Já n = n + 1
+são duas.
+
+Para mudanças que não são uma soma, usa-se "troque, se ainda for o que eu vi":
+
+    atomic_int maior = 10;
+    int visto = atomic_load(&maior), novo = 25;
+    while (novo > visto) {
+        if (atomic_compare_exchange_weak(&maior, &visto, novo)) break;
+    }
+    printf("%d\n", atomic_load(&maior));     // 25
+
+Se outra thread mudou o valor no meio, a troca não acontece, visto recebe o
+valor novo, e o laço tenta de novo.
+
+Um atômico serve para um número sozinho: um contador, um sinal de "pare". Para
+duas variáveis que precisam combinar, como o saldo de duas contas, use um
+mutex.
+
+Cada operação tem também uma versão _explicit, em que se escolhe a ordem entre
+as memórias. Enquanto não tiver medido que precisa, fique com a comum.
+
+Onde se erra: achar que volatile faz isto. Ele não impede ninguém de entrar no
+meio, nem organiza a ordem entre as threads.

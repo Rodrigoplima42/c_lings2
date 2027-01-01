@@ -1,0 +1,7 @@
+Uma caixa de mudança tem uma etiqueta colada na tampa. Quem pede a caixa quer pôr coisas
+dentro, e não escrever em cima da etiqueta.
+~
+bloco é um ponteiro para Bloco. Somar 1 a ele pula um Bloco inteiro, os 16 bytes do
+cabeçalho.
+~
+Fica: return bloco + 1;

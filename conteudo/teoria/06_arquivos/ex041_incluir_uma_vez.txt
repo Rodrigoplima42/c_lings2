@@ -1,0 +1,30 @@
+Arquivos de cabeçalho
+
+Um programa maior se divide em pares:
+
+- conta.h diz o que existe: tipos e protótipos
+- conta.c tem o código, e inclui o próprio conta.h
+
+Cada .c é compilado sozinho e vira um .o. No fim, o ligador junta todos:
+
+    $ gcc -c conta.c
+    $ gcc -c programa.c
+    $ gcc conta.o programa.o -o programa
+
+Um .h pode chegar duas vezes ao mesmo .c, por caminhos diferentes. Protótipos
+repetidos não incomodam, mas structs repetidos são um erro.
+
+O #pragma once não está no C oficial, mas todos os compiladores o aceitam. O
+jeito oficial é a guarda, com um nome que só esse arquivo usa:
+
+    #ifndef SOMA_H
+    #define SOMA_H
+    static int soma(int a, int b) { return a + b; }
+    #endif
+
+    printf("%d\n", soma(2, 3));     // 5
+
+Na segunda vez, SOMA_H já existe, e tudo até o #endif é pulado.
+
+Onde se erra: incluir um .c em vez do .h. O código dele entra em dois lugares,
+e o ligador reclama de tudo em dobro.

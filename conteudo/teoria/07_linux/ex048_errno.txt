@@ -1,0 +1,31 @@
+errno
+
+As chamadas ao sistema avisam que falharam devolvendo -1, e as que devolvem
+ponteiros, NULL. O motivo fica em errno, um número com nome:
+
+    int fd = open("/nao/existe", O_RDONLY);
+    int motivo = errno;
+    printf("%d %d\n", fd, motivo == ENOENT);     // -1 1
+
+Os que mais aparecem:
+
+- ENOENT: não existe
+- EACCES: sem permissão
+- EEXIST: já existe
+- EINTR: um sinal interrompeu a espera, e é só tentar de novo
+- EAGAIN: agora não dá, tente depois
+
+strerror transforma o número em texto, e perror já imprime tudo na saída de
+erros, com o nome que você der:
+
+    printf("%s\n", strerror(ENOENT));     // No such file or directory
+
+Duas regras:
+
+- só olhe o errno depois de saber que houve falha. Quem dá certo não o zera
+- copie-o logo, se for fazer algo antes de usá-lo
+
+Ele parece uma variável global, mas cada thread tem o seu.
+
+Onde se erra: zerar errno e testar só ele, sem olhar o que a função devolveu.
+Só umas poucas pedem isso, como strtol.

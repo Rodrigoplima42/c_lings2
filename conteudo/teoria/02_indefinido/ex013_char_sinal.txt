@@ -1,0 +1,26 @@
+Três tipos de char
+
+char, signed char e unsigned char são três tipos diferentes, e o C deixa cada
+computador decidir se o char tem sinal. Nos processadores Intel e AMD, tem. Em
+muitos ARM, não. O mesmo programa pode dar certo no celular e errado no PC.
+
+    char letra = '\xC3';
+    printf("%d\n", (signed char)letra);       // -61
+    printf("%d\n", (unsigned char)letra);     // 195
+
+Use char para texto, unsigned char ou uint8_t para bytes, e int8_t para
+números pequenos.
+
+As funções de <ctype.h>, como isalpha e toupper, também usam o valor como
+posição de uma tabela. Com uma letra acentuada em um char comum, o índice é
+negativo:
+
+    const char *texto = "ção";
+    int letras = 0;
+    for (; *texto; texto++) letras += isalpha((unsigned char)*texto) != 0;
+    printf("%d\n", letras);     // 1
+
+Só o "o" conta: os outros são bytes de letras que ocupam dois.
+
+Onde se erra: guardar o resultado de getchar em um char. Ele devolve um int
+justamente para que o EOF, que é -1, seja diferente de todos os 256 bytes.

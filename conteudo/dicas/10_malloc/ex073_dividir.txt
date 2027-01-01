@@ -1,0 +1,7 @@
+Para fazer de um quarto dois, parte do espaço vira parede. Quem soma os dois quartos
+novos acha menos do que havia antes.
+~
+Dos 256: 16 vão para quem pediu, 32 viram o cabeçalho do resto, e o que fica é o tamanho
+dele. sizeof(Bloco) é esse 32.
+~
+Fica: b->tamanho - tamanho - sizeof(Bloco)

@@ -1,0 +1,33 @@
+Apontar para a seta, e não para o nó
+
+O jeito comum de remover guarda dois ponteiros, o anterior e o atual, e
+precisa de um if para quando o anterior não existe. Com um No **, não:
+
+- a variável lista, no main, é uma seta
+- o campo proximo de cada nó também é uma seta
+- as duas são do mesmo tipo, então um só ponteiro olha para qualquer uma
+
+O mesmo vale para inserir em ordem:
+
+    typedef struct Item {
+        int n;
+        struct Item *prox;
+    } Item;
+
+    static void inserir(Item **seta, Item *novo) {
+        while (*seta != NULL && (*seta)->n < novo->n) seta = &(*seta)->prox;
+        novo->prox = *seta;
+        *seta = novo;
+    }
+
+    Item a = {5}, b = {2}, c = {9};
+    Item *lista = NULL;
+    inserir(&lista, &a);
+    inserir(&lista, &b);
+    inserir(&lista, &c);
+    printf("%d %d\n", lista->n, lista->prox->n);     // 2 5
+
+O 2 entrou na frente do 5 sem nenhum caso especial.
+
+Onde se erra: misturar seta = e *seta =. O primeiro anda, e o segundo muda a
+lista. Se os nós vieram de malloc, guarde o que saiu para poder dar free.

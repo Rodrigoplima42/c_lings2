@@ -1,0 +1,31 @@
+Alinhamento
+
+O processador lê a memória em grupos de 4 ou 8 bytes. Para um valor nunca
+ficar dividido entre dois grupos, cada tipo tem um alinhamento: o endereço
+dele precisa ser múltiplo desse número.
+
+    struct Ruim {
+        char a;       // posição 0, e 7 bytes de buraco
+        double b;     // posição 8
+        char c;       // posição 16, e mais 7 no fim
+    };
+
+    struct Bom {
+        double b;
+        char a, c;
+    };
+
+    printf("%zu %zu\n", sizeof(struct Ruim), sizeof(struct Bom));     // 24 16
+    printf("%zu %zu\n", _Alignof(double), _Alignof(char));            // 8 1
+
+O buraco do fim existe por causa dos arrays: o item seguinte também precisa
+começar alinhado. Por isso o tamanho é sempre múltiplo do maior alinhamento.
+
+Economizar 8 bytes parece pouco. Em um array de 10 milhões, são 80 MB a menos
+para o processador ler, e o programa anda mais rápido.
+
+O compilador não troca a ordem sozinho: o C garante que os campos ficam na
+ordem em que foram escritos.
+
+Onde se erra: comparar dois structs com memcmp. Os buracos têm lixo, e dois
+iguais podem parecer diferentes.

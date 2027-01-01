@@ -1,0 +1,8 @@
+Um quadro na parede serve para quem está sozinho. Com duas pessoas, cada uma quer o seu
+caderno.
+~
+static faz a variável durar, e ela é uma só para o programa. Há uma palavra que, junto
+com static, cria uma por thread: o nome diz "local da thread", em inglês, com um traço e
+maiúsculas.
+~
+Fica: static _Thread_local char texto[32];

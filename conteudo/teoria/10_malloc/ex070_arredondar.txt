@@ -1,0 +1,26 @@
+Por que 16
+
+O malloc não sabe o que você vai guardar. Então o endereço precisa servir para
+qualquer tipo, e o mais exigente dos comuns, o long double, pede 16.
+
+    printf("%zu\n", _Alignof(long double));     // 16
+
+Dá para conferir que o malloc do sistema cumpre isso. O resto da divisão do
+endereço por 16 é sempre 0. Aqui, com uma variável alinhada:
+
+    _Alignas(16) char c[32];
+    printf("%d\n", (int)((uintptr_t)&c[16] % 16));     // 0
+
+O arredondamento tem outro ganho. Como todo tamanho termina em 0000 no
+binário, esses 4 bits estão sempre livres, e os alocadores de verdade guardam
+ali, por exemplo, se o bloco está em uso:
+
+    size_t etiqueta = 48 | 1;     // 48 bytes, em uso
+    printf("%zu %zu\n", etiqueta & ~(size_t)15, etiqueta & 1);     // 48 1
+
+O espaço que sobra dentro de um bloco, por causa do arredondamento, chama-se
+fragmentação interna.
+
+Onde se erra: confiar que sobrou espaço. malloc(3) pode ter 16 bytes de
+verdade, mas usar o quarto é errado, e um dia outro malloc não terá essa
+folga.

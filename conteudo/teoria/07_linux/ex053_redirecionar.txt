@@ -1,0 +1,28 @@
+Descritores são etiquetas
+
+O número não é o arquivo: é uma etiqueta que aponta para ele. Duas etiquetas
+podem apontar para o mesmo arquivo aberto, e aí dividem a posição de leitura:
+
+    int a = open("letras.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+    if (write(a, "abcdef", 6) != 6) return 1;
+    lseek(a, 0, SEEK_SET);
+    int b = dup(a);
+    char x, y;
+    if (read(a, &x, 1) != 1 || read(b, &y, 1) != 1) return 1;
+    printf("%c%c\n", x, y);     // ab
+    close(a);
+    close(b);
+
+dup escolhe o menor número livre, e dup2 deixa você escolher. Se o número já
+estava em uso, dup2 o fecha antes.
+
+O programa chamado não sabe de nada. O echo escreve no 1, como sempre. Essa
+ideia simples permite juntar programas que não se conhecem.
+
+Com um pipe no lugar do arquivo, tem-se o "ls | wc": em um filho, o 1 vira a
+entrada do cano, e no outro, o 0 vira a saída dele.
+
+2>&1, no shell, é dup2(1, 2): os erros passam a ir para onde vai a saída.
+
+Onde se erra: não fechar o descritor original depois do dup2. Em um cano, isso
+deixa uma ponta aberta, e o leitor espera para sempre.

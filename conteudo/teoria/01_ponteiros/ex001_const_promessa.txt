@@ -1,0 +1,23 @@
+const em um parâmetro é parte do contrato
+
+Um ponteiro comum permite ler e escrever. Com const na frente, só ler:
+
+    static int somar(const int *notas, int quantas) {
+        int total = 0;
+        for (int i = 0; i < quantas; i++) total += notas[i];
+        return total;
+    }
+
+    const int fixas[] = {7, 8, 9};
+    int minhas[] = {1, 2};
+    printf("%d\n", somar(fixas, 3));      // 24
+    printf("%d\n", somar(minhas, 2));     // 3
+
+Dá para entregar algo comum a quem só promete ler, mas não o contrário. Por
+isso, uma função que não muda o que recebe deve sempre dizer const: serve a
+mais gente, e quem lê o protótipo já sabe que os dados dele estão seguros.
+
+É o que a biblioteca faz: size_t strlen(const char *).
+
+Onde se erra: calar o compilador com uma conversão, (char *)frase. Se a
+função escrever mesmo assim em um texto fixo, o programa cai.

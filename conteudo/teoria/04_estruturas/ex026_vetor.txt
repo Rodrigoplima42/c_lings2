@@ -1,0 +1,27 @@
+Por que dobrar, e não somar 10
+
+Cada realloc pode copiar tudo para outro lugar. Se o vetor crescesse de 10 em
+10, um milhão de itens pediria cem mil cópias, cada vez maiores. Dobrando, são
+umas vinte:
+
+    int copias = 0;
+    for (size_t cabem = 4; cabem < 1000000; cabem *= 2) copias++;
+    printf("%d\n", copias);     // 18
+
+No total, cada item é copiado, em média, menos de duas vezes. Por isso se diz
+que empurrar tem custo constante "amortizado": de vez em quando é caro, mas a
+média não cresce. O vector do C++ e a list do Python usam a mesma ideia.
+
+O realloc com NULL funciona como um malloc, e por isso o vetor pode
+começar todo zerado:
+
+    int *v = realloc(NULL, 3 * sizeof *v);
+    v[2] = 9;
+    printf("%d\n", v[2]);     // 9
+    free(v);
+
+Se ele não consegue, devolve NULL e o bloco antigo continua valendo. Em um
+programa que não pode parar, guarde o resultado em outra variável antes.
+
+Onde se erra: guardar um ponteiro para um item e empurrar outro. O realloc
+pode ter mudado tudo de lugar. Guarde a posição.

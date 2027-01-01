@@ -1,0 +1,30 @@
+Colisões
+
+Com mais chaves do que baldes, duas vão cair no mesmo. Mesmo com poucas, isso
+acontece cedo: em uma sala com 23 pessoas, a chance de duas fazerem
+aniversário no mesmo dia já passa da metade.
+
+Há dois jeitos de lidar:
+
+- encadear: cada balde é uma lista, como aqui
+- endereçamento aberto: se o lugar está ocupado, tenta o seguinte
+
+O segundo é mais rápido, porque os dados ficam juntos na memória, mas apagar
+é mais complicado. Uma versão pequena, só com números:
+
+    static int casas[8];
+
+    static int achar_casa(int n) {
+        int i = n % 8;
+        while (casas[i] != 0 && casas[i] != n) i = (i + 1) % 8;
+        return i;
+    }
+
+    casas[achar_casa(3)] = 3;
+    casas[achar_casa(11)] = 11;
+    printf("%d %d\n", achar_casa(3), achar_casa(11));     // 3 4
+
+O 11 deveria ir para a casa 3, que já estava ocupada.
+
+Onde se erra: comparar só o hash, e não a chave. Dois textos diferentes podem
+ter o mesmo hash, então o strcmp no fim é obrigatório.

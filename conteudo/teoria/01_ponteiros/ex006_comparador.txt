@@ -1,0 +1,27 @@
+Um nível a mais de ponteiro
+
+qsort e bsearch sempre passam &array[i], seja o array do que for:
+
+    static int por_valor(const void *a, const void *b) {
+        int x = *(const int *)a, y = *(const int *)b;
+        return (x > y) - (x < y);
+    }
+
+    int notas[] = {7, 10, 3};
+    qsort(notas, 3, sizeof notas[0], por_valor);
+    printf("%d %d %d\n", notas[0], notas[1], notas[2]);     // 3 7 10
+
+Se o item é int, chega um int *. Se é char *, chega um char **.
+
+Um array ordenado pode ser pesquisado com bsearch, que usa o mesmo
+comparador e, com um milhão de itens, olha só uns vinte:
+
+    int procurado = 7;
+    int *achado = bsearch(&procurado, notas, 3, sizeof notas[0], por_valor);
+    printf("%td\n", achado - notas);     // 1
+
+O (x > y) - (x < y) dá -1, 0 ou 1. O atalho x - y parece igual, mas estoura
+com números grandes de sinais opostos.
+
+Onde se erra: esse nível a mais. O compilador não percebe, porque qualquer
+ponteiro cabe em um void *.

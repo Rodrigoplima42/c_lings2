@@ -1,0 +1,29 @@
+O que é uma boa função de hash
+
+Ela precisa dar sempre o mesmo número para o mesmo texto, e espalhar textos
+parecidos. Esta, com o 33, é conhecida como djb2, das iniciais de quem a
+criou.
+
+    static unsigned somar_letras(const char *t) {
+        unsigned h = 0;
+        for (; *t; t++) h += (unsigned char)*t;
+        return h;
+    }
+
+    printf("%d\n", somar_letras("amor") == somar_letras("roma"));     // 1
+
+Só somar as letras é ruim: palavras com as mesmas letras empatam. A
+multiplicação faz a ordem contar.
+
+O número é enorme, então usa-se o resto da divisão para virar posição:
+
+    printf("%u\n", 123456u % 16);     // 0
+
+Com um int negativo, o resto também seria negativo, e a posição, inválida.
+
+Para textos que vêm de fora, como os de um site, usa-se um hash com um
+segredo, como o SipHash. Sem isso, alguém pode mandar milhares de textos que
+caem todos no mesmo lugar e travar o servidor.
+
+Onde se erra: confundir isto com criptografia. Um hash de tabela é fácil de
+forjar, e não serve para guardar senhas.

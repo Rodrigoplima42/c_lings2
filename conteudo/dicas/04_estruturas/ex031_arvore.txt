@@ -1,0 +1,7 @@
+É o jogo de adivinhar um número com "mais alto" e "mais baixo". A cada nó, uma pergunta
+só: o que estou guardando é menor que este?
+~
+Se for menor, a próxima seta a olhar é a da esquerda; senão, a da direita. Dá para
+escolher entre dois endereços com o operador ?:, como em p = frio ? &casaco : &camisa;
+~
+Fica: seta = novo->valor < (*seta)->valor ? &(*seta)->esquerda : &(*seta)->direita;

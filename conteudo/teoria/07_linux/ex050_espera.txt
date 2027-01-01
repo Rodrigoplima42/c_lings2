@@ -1,0 +1,26 @@
+O estado de um processo que acabou
+
+O número de waitpid guarda duas coisas: como o filho terminou e com que valor.
+
+- WIFEXITED(e): saiu sozinho? Então WEXITSTATUS(e) é o código
+- WIFSIGNALED(e): foi derrubado por um sinal? Então WTERMSIG(e) diz qual
+
+    pid_t pid = fork();
+    if (pid == 0) _exit(7);
+    int e;
+    waitpid(pid, &e, 0);
+    printf("%d %d\n", e, WEXITSTATUS(e));     // 1792 7
+
+1792 é 7 * 256: o código fica no segundo byte.
+
+Só cabem números de 0 a 255. Um _exit(256) vira 0, que quer dizer "deu tudo
+certo". Para mandar mais do que isso, usa-se um pipe ou um arquivo.
+
+Um filho que terminou e ninguém esperou fica na lista de processos como zumbi:
+não gasta memória, mas ocupa um número. Um servidor que esquece o waitpid
+acaba sem números livres.
+
+Para não parar esperando, há a opção WNOHANG: se ninguém terminou, o waitpid
+devolve 0 na hora.
+
+Onde se erra: achar que wait(NULL) espera todos. Ele espera um.

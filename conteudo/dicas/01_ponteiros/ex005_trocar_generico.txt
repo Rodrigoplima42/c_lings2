@@ -1,0 +1,7 @@
+Imagine trocar o conteúdo de duas caixas, item por item, mas parar sempre no quarto. Com
+caixas de quatro itens dá certo. Com caixas de oito, metade fica no lugar errado.
+~
+A função não tem como descobrir o tamanho: em um void *, essa informação se perdeu. Por
+isso ele veio como parâmetro, e ninguém está usando.
+~
+A condição do laço fica: i < tamanho

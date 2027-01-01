@@ -1,0 +1,30 @@
+Uma árvore sem ponteiros
+
+O heap é uma árvore guardada em um array. Os filhos da posição i estão em
+2i + 1 e 2i + 2, e o pai, em (i - 1) / 2. Não há um único ponteiro:
+
+    int i = 4;
+    printf("%d %d %d\n", 2 * i + 1, 2 * i + 2, (i - 1) / 2);     // 9 10 1
+
+A única regra é: nenhum filho é menor que o pai. Ela não diz nada sobre os
+irmãos, então o array não fica ordenado, mas o menor está sempre no começo.
+
+Para pôr um valor, ele vai para o fim e sobe enquanto for menor que o pai:
+
+    int heap[8] = {2, 5, 3};
+    int pos = 3;
+    heap[pos] = 1;
+    while (pos > 0 && heap[pos] < heap[(pos - 1) / 2]) {
+        int pai = (pos - 1) / 2, guardado = heap[pai];
+        heap[pai] = heap[pos];
+        heap[pos] = guardado;
+        pos = pai;
+    }
+    printf("%d\n", heap[0]);     // 1
+
+Pôr e tirar levam uns 20 passos em um milhão de itens. É a estrutura certa
+para "qual é o próximo?": a tarefa mais urgente, o evento mais próximo, o
+caminho mais curto.
+
+Onde se erra: esquecer que o último pai pode ter só um filho, e ler além do
+fim.

@@ -1,0 +1,9 @@
+Dois amigos à mesa, com um garfo e uma faca. Um pegou o garfo, o outro a faca, e cada um
+espera o que falta. Se a regra da casa fosse "sempre o garfo primeiro", um deles
+comeria.
+~
+A ordem não pode depender de quem paga. O número da conta é igual para todo mundo: a
+primeira é a de número menor, e a segunda é a que sobrou.
+~
+Conta *primeira = de->numero < para->numero ? de : para; e Conta *segunda = primeira ==
+de ? para : de;

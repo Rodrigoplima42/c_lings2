@@ -1,0 +1,7 @@
+O bolo já está pronto, mas a receita mudou depois. É preciso assar de novo. Se a receita
+é mais velha que o bolo, está tudo bem.
+~
+st_mtime é a data da última mudança, em segundos: quanto maior, mais novo. A resposta é
+sim quando a origem mudou depois do resultado.
+~
+Fica: return o.st_mtime > r.st_mtime;

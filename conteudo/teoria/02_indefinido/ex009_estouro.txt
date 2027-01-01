@@ -1,0 +1,26 @@
+O que é comportamento indefinido
+
+Para algumas situações, o C não define o que acontece. O estouro de um int é
+uma delas. O compilador pode supor que elas nunca ocorrem, e usa isso para
+deixar o programa mais rápido. O resultado surpreende:
+
+    // errado: com -O2, o gcc apaga o if inteiro
+    if (x + 1 < x) puts("estourou");
+
+Para ele, x + 1 é sempre maior que x, já que estourar "não acontece". O
+teste funciona sem otimização e some com ela. É a pior espécie de defeito.
+
+Por isso a conferência vem antes, com uma conta que sempre cabe. O gcc e o
+clang têm também uma função pronta, que soma e avisa:
+
+    int total;
+    bool estourou = __builtin_add_overflow(INT_MAX, 1, &total);
+    printf("%d\n", estourou);     // 1
+
+Nos tipos unsigned, o estouro é definido: a conta dá a volta e recomeça do 0.
+
+    unsigned u = UINT_MAX;
+    printf("%u\n", u + 1);     // 0
+
+Onde se erra: achar que, se funcionou aqui, está certo. Este curso derruba o
+programa na hora do estouro. Fora dele, use -fsanitize=undefined.

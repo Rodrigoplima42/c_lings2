@@ -1,0 +1,31 @@
+do { } while (0)
+
+O preprocessador não entende C: ele troca um texto por outro antes de o
+compilador começar. Com a macro ingênua, o código vira isto:
+
+    // errado: o que o compilador vê
+    if (recomecar)
+        casa = 0; fora = 0;
+    else
+
+O do { } while (0) roda uma vez, aceita variáveis próprias e só fica completo
+com o ponto e vírgula de quem chamou. Assim a macro se porta como uma função:
+
+    #define TROCAR(tipo, a, b) \
+        do { \
+            tipo guardado = a; \
+            a = b; \
+            b = guardado; \
+        } while (0)
+
+    int x = 1, y = 2;
+    if (x < y) TROCAR(int, x, y);
+    printf("%d %d\n", x, y);     // 2 1
+
+A barra no fim da linha diz que a macro continua na seguinte.
+
+Para ver o que uma macro virou, use gcc -E arquivo.c.
+
+Onde se erra: usar uma macro onde uma função serviria. Uma função static
+pequena custa o mesmo, confere os tipos e aparece no depurador. Deixe a macro
+para o que a função não faz, como receber um tipo.

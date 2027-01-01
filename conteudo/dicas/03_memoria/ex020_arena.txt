@@ -1,0 +1,8 @@
+Você corta uma fatia de bolo e entrega o que sobrou na forma. A fatia começa onde a faca
+estava antes do corte.
+~
+São duas coisas, e a ordem importa: primeiro anotar onde está a marca, depois empurrar a
+marca para a frente. O que se devolve é a anotação.
+~
+Três linhas: void *fatia = arena->memoria + arena->usado; depois arena->usado +=
+tamanho; e return fatia;

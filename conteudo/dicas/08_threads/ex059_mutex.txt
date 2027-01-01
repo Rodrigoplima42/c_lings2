@@ -1,0 +1,8 @@
+Duas pessoas leem 0 no quadro, cada uma soma 10 na cabeça e escreve 10. Se só uma
+pudesse ficar na sala por vez, a segunda leria o 10.
+~
+Não adianta trancar só a escrita: a leitura já estaria velha. A porta se fecha antes de
+ler e se abre depois de escrever. No fim do main há um exemplo das duas chamadas.
+~
+Antes de ler: pthread_mutex_lock(&fechadura); e depois de escrever:
+pthread_mutex_unlock(&fechadura);

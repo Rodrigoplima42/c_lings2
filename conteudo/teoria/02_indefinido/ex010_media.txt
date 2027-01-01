@@ -1,0 +1,24 @@
+Um defeito de vinte anos
+
+A linha (inicio + fim) / 2 estava na busca binária da biblioteca do Java e em
+livros, e só foi notada em 2006, quando os arrays passaram de um bilhão de
+itens. O resultado cabe em um int. A conta do meio do caminho, não.
+
+Quem faz a conta não olha para onde vai o resultado:
+
+    int a = 2000000000;
+    // errado: a soma ainda é feita em int, e só depois vira long long
+    // long long soma = a + a;
+    long long soma = (long long)a + a;
+    printf("%lld\n", soma);     // 4000000000
+
+Basta um dos lados ser maior para a conta toda ser feita no tipo maior.
+
+Os lugares onde isso mais aparece:
+
+- largura * altura * 4, ao pedir memória para uma imagem
+- segundos * 1000, ao passar para milissegundos
+- a * b % m, em criptografia
+
+Onde se erra: testar só com números pequenos. Teste sempre perto dos limites:
+INT_MAX, INT_MIN e 0.

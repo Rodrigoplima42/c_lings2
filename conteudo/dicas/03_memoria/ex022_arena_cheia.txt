@@ -1,0 +1,7 @@
+O hodômetro de um carro velho, depois de 999999, volta a 000000. Somar 64 ao maior
+número que existe dá 63, que parece caber.
+~
+É a mesma ideia da soma segura: em vez de somar e comparar, compare o pedido com o
+espaço que sobra. A subtração nunca dá a volta, porque usado nunca passa da capacidade.
+~
+Fica: if (tamanho > CAPACIDADE - arena->usado) return NULL;

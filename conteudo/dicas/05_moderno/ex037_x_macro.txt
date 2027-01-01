@@ -1,0 +1,9 @@
+Duas listas de convidados, copiadas à mão, sempre acabam diferentes. Com uma lista só e
+dois modos de lê-la, não há como esquecer ninguém.
+~
+ESTADOS chama X para cada nome, e quem usa decide o que X faz. No enum, X(nome) vira
+"nome,". Aqui precisa virar o nome entre aspas, e para isso existe o # dentro de uma
+macro.
+~
+No lugar da linha, três: #define X(nome) #nome, depois ESTADOS, depois #undef X. Há uma
+vírgula no fim do #define.

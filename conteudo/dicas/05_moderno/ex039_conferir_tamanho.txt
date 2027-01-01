@@ -1,0 +1,7 @@
+Os dados do arquivo estão colados, como vagões sem espaço entre eles. O struct deixou 2
+bytes de folga para alinhar o segundo campo, e tudo depois sai do lugar.
+~
+O gcc tem um atributo para isso, que vai entre a palavra struct e a chave. Os atributos
+têm sempre a mesma forma: __attribute__((nome)). Este se chama packed.
+~
+Fica: typedef struct __attribute__((packed)) {

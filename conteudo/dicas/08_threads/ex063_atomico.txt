@@ -1,0 +1,8 @@
+Uma catraca conta cada pessoa com um giro só. Aqui, cada um lê o número da catraca, vai
+tomar um café e volta para escrever o número mais um.
+~
+Há uma função que busca o valor e soma, sem deixar ninguém entrar no meio. Buscar é
+fetch, e somar é add. Ela recebe o endereço e quanto somar. O usleep pode ficar, antes
+dela.
+~
+No lugar da leitura e da escrita: atomic_fetch_add(&visitas, 1);

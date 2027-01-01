@@ -1,0 +1,25 @@
+Tudo é feito de bytes
+
+Qualquer valor é uma fila de bytes. Um unsigned char * pode olhar para
+eles, um por um, seja qual for o tipo. É a única forma que o C garante:
+
+    int numero = 258;     // 2 + 1 * 256
+    const unsigned char *bytes = (const unsigned char *)&numero;
+    printf("%zu %d %d\n", sizeof numero, bytes[0], bytes[1]);     // 4 2 1
+
+O byte menos importante vem primeiro na memória: é o jeito dos processadores
+comuns de hoje.
+
+memcpy, memset e qsort funcionam assim: recebem void * e um tamanho. O preço é
+que o compilador para de ajudar. Com o tamanho errado, ele aceita.
+
+Uma macro tira esse risco, porque calcula o tamanho sozinha:
+
+    #define ZERAR(x) memset(&(x), 0, sizeof(x))
+
+    double d = 7.5;
+    ZERAR(d);
+    printf("%g\n", d);     // 0
+
+Onde se erra: sizeof de um void *, ou de um array que virou parâmetro. Dá 8, o
+tamanho do endereço.

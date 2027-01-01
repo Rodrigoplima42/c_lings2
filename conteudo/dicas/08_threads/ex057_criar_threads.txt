@@ -1,0 +1,7 @@
+Três entregadores recebem o mesmo papel, com "veja o endereço no quadro". Quando o
+primeiro olha o quadro, já está escrito o endereço do último.
+~
+&i é sempre o mesmo lugar, e o laço muda o que está nele. Cada thread precisa de um
+lugar só dela, que ninguém mude. O array numeros tem três.
+~
+Troque &i por &numeros[i].

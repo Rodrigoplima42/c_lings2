@@ -1,0 +1,8 @@
+Quem entra no banheiro, vê que não tem papel e sai pela janela deixa a porta trancada
+por dentro.
+~
+Todo caminho que passa pelo lock precisa passar pelo unlock. Dá para destrancar antes
+daquele return, ou inverter o if, para só haver uma saída. A variável deu já começa com
+false.
+~
+if (valor <= saldo) { saldo -= valor; deu = true; }, sem nenhum return no meio.

@@ -1,0 +1,27 @@
+Generalizar com tamanho e bytes
+
+Quando o compilador vê v[i], ele faz endereço + i * sizeof(tipo). Com um
+void * ou um char *, quem faz isso é você:
+
+    int numeros[] = {10, 20, 30};
+    const char *bytes = (const char *)numeros;
+    int terceiro;
+    memcpy(&terceiro, bytes + 2 * sizeof(int), sizeof terceiro);
+    printf("%d\n", terceiro);     // 30
+
+O C padrão não permite somar em um void *. O gcc deixa, e anda de 1 em 1, mas
+é melhor converter para char *.
+
+Há três caminhos para uma estrutura genérica em C:
+
+- bytes e tamanho, como aqui: um código só, sem conferência de tipos
+- macros que geram uma versão para cada tipo: rápido, e chato de depurar
+- guardar sempre void *: simples, mas um malloc para cada item
+
+O (double){i + 0.5} do exercício é um literal composto: uma variável sem nome,
+de que se pode pegar o endereço.
+
+    const int *p = &(int){42};
+    printf("%d\n", *p);     // 42
+
+Onde se erra: trocar o tamanho do item pelo do ponteiro para ele.

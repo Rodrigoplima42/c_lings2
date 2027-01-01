@@ -1,0 +1,8 @@
+É como o painel de um elevador: cada posição guarda o que fazer quando aquele botão é
+apertado. O compilador, porém, leu outra coisa: um array de funções, que não existe em
+C.
+~
+Os ( ) dos parâmetros grudam no nome antes do asterisco. Para o asterisco vir primeiro,
+ele e o nome vão entre parênteses. Com uma função só, seria: int (*conta)(int) = dobro;
+~
+Com o array, os colchetes ficam junto do nome: double (*contas[])(double, double)

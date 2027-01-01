@@ -1,0 +1,24 @@
+Quem manda no deslocamento
+
+Em a << b, o tipo do resultado é o de a. Deslocar por um número negativo, ou
+pelo total de bits do tipo ou mais, não tem resultado definido. No processador
+comum, 1 << 40 vira 1 << 8, porque ele só olha 5 bits do 40.
+
+    uint64_t a = UINT64_C(1) << 40;
+    printf("%llu\n", (unsigned long long)(a >> 38));     // 4
+
+As operações com bits que mais se usam:
+
+    unsigned x = 0;
+    x |= 1u << 3;                  // liga o bit 3
+    x |= 1u << 0;                  // liga o bit 0
+    x &= ~(1u << 0);               // desliga o bit 0
+    x ^= 1u << 4;                  // inverte o bit 4
+    printf("%u\n", x);             // 24
+    printf("%u\n", x >> 3 & 1);    // 1
+
+Prefira tipos sem sinal para bits. Em um int, chegar ao bit do sinal
+com 1 << 31 já é um problema, e o >> de um número negativo depende do
+compilador.
+
+Onde se erra: esquecer que ~0 é um int. Em 64 bits, use ~UINT64_C(0).

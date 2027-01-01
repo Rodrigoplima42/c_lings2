@@ -1,0 +1,33 @@
+O que falta para ser de verdade
+
+O seu malloc alinha, reaproveita, corta, junta e cresce. É o mesmo esqueleto
+do que os livros mostram, e do que os sistemas usaram por muitos anos. O que
+os de hoje têm a mais:
+
+- threads: um mutex em volta de tudo basta, mas todas esperam. Os modernos dão a
+  cada thread um estoque próprio, com _Thread_local
+- listas por tamanho, para não percorrer tudo
+- blocos grandes em um mmap próprio, devolvidos logo ao sistema
+- defesas: selos, endereços embaralhados, áreas proibidas entre os blocos
+
+Alguns para ler: o de Doug Lea (dlmalloc), base do da glibc, o jemalloc e o
+mimalloc. O do livro do Kernighan e Ritchie cabe em duas páginas.
+
+Você pode usar o seu em programas que já existem. Compile-o com os nomes
+malloc, free, calloc e realloc em uma biblioteca, e peça ao Linux que a
+carregue antes:
+
+    $ gcc -shared -fPIC meu.c -o libmeu.so
+    $ LD_PRELOAD=./libmeu.so ls
+
+Antes disso, troque os tipos de retorno, acrescente o mutex e não use printf
+lá dentro: ele também chama malloc.
+
+E o quanto custa a etiqueta? Em uma palavra de 4 letras:
+
+    size_t pedido = 8 + 4 + 5;     // proxima, vezes e o texto com o \0
+    size_t gasto = 32 + (pedido + 15) / 16 * 16;
+    printf("%zu %zu\n", pedido, gasto);     // 17 64
+
+É por isso que existem as arenas e os pools do começo do curso. Agora você
+sabe o que cada um economiza.

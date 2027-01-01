@@ -1,0 +1,29 @@
+Pool: pegar e devolver em um passo só
+
+Quando todos os objetos têm o mesmo tamanho, não é preciso procurar: qualquer
+vaga serve. Pegar e devolver são duas ou três instruções, sempre.
+
+A parte esperta é a lista das livres. Uma vaga livre não guarda nada útil,
+então pode guardar o endereço da próxima livre. A union diz isso ao
+compilador: o mesmo espaço, lido de um jeito ou de outro.
+
+    typedef union Ficha {
+        union Ficha *proxima;
+        char nome[16];
+    } Ficha;
+
+    Ficha fichas[2];
+    fichas[0].proxima = &fichas[1];
+    fichas[1].proxima = NULL;
+    Ficha *livre = fichas[0].proxima;
+    strcpy(fichas[0].nome, "Bia");
+    printf("%s %zu\n", fichas[0].nome, sizeof(Ficha));     // Bia 16
+    printf("%d\n", livre == &fichas[1]);     // 1
+
+A vaga 0 foi usada, e a lista seguiu pela 1.
+
+O kernel do Linux guarda assim quase tudo o que cria em quantidade, como
+processos e arquivos abertos. Lá, o nome é slab.
+
+Onde se erra: usar uma vaga já devolvida. Isso escreve por cima do endereço da
+próxima, e o programa cai bem depois, em outro lugar.

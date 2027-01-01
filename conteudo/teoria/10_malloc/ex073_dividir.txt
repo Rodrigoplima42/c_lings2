@@ -1,0 +1,25 @@
+Cortar e a conta que precisa fechar
+
+Uma regra simples ajuda a achar erros: somando todos os cabeçalhos e todos os
+tamanhos, o total tem que ser sempre o da área.
+
+    size_t antes = 32 + 256;
+    size_t depois = (32 + 16) + (32 + 208);
+    printf("%d\n", antes == depois);     // 1
+
+Uma regra que vale o tempo todo se chama invariante. Vale a pena escrever uma
+função que confere todas e chamá-la depois de cada operação, enquanto se
+testa. Os alocadores de verdade têm uma.
+
+Quando o que sobra é pequeno demais, não se corta. Um bloco livre de 0 bytes
+só atrapalharia a busca. O usuário ganha um pouco a mais, sem saber.
+
+Se o pedaço novo diz ter 32 bytes a mais do que tem, o fim dele entra no bloco
+seguinte. Ninguém nota, até os dois serem usados:
+
+    char memoria[] = "aaaabbbb";
+    memset(memoria, 'x', 5);     // deveria ser 4
+    printf("%s\n", memoria);     // xxxxxbbb
+
+Onde se erra: calcular resto depois de já ter mudado b->tamanho. A ordem das
+linhas importa.

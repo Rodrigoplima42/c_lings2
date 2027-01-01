@@ -1,0 +1,29 @@
+Uma função mais os dados dela
+
+Um ponteiro para função leva só o código. Para levar também dados, o costume
+em C é um segundo parâmetro, um void * que passa adiante sem ninguém olhar:
+
+    typedef struct {
+        int limite, acima;
+    } Contagem;
+
+    static void conferir(int n, void *contexto) {
+        Contagem *c = contexto;
+        if (n > c->limite) c->acima++;
+    }
+
+    Contagem c = {.limite = 10};
+    conferir(5, &c);
+    conferir(50, &c);
+    printf("%d\n", c.acima);     // 1
+
+Quando os dados são muitos, o contexto é um struct, como acima.
+
+Outras linguagens fazem isso escondido: uma lambda que usa uma variável de
+fora carrega um contexto igual a este.
+
+Você vai ver o mesmo desenho no pthread_create, no qsort_r e em quase toda
+biblioteca de C. Uma variável global também resolveria, mas só para um uso de
+cada vez.
+
+Onde se erra: abrir com o tipo errado. Nada avisa, e sai lixo.

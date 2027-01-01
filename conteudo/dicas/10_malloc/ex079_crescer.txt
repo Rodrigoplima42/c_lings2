@@ -1,0 +1,7 @@
+Dois terrenos seguidos na lista do cartório podem ter uma rua no meio. Antes de derrubar
+o muro, olhe se eles se tocam.
+~
+Um bloco termina em: depois do cabeçalho, mais o tamanho. Conte em bytes, com char *:
+(const char *)(a + 1) + a->tamanho. Se isso for o endereço de b, eles se encostam.
+~
+Acrescente ao fim: && (const char *)(a + 1) + a->tamanho == (const char *)b

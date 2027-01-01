@@ -1,0 +1,8 @@
+"Traga o maior entre o que sair no dado e 5." Quem joga o dado uma vez para comparar e
+outra para entregar pode trazer um número diferente do que comparou.
+~
+O valor precisa ir para uma variável antes da comparação. O gcc aceita um bloco que vale
+como um valor, entre ({ e }): o resultado é a última linha. E typeof(a) é "o mesmo tipo
+de a".
+~
+Fica: ({ typeof(a) x_ = (a); typeof(b) y_ = (b); x_ > y_ ? x_ : y_; })

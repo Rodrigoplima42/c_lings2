@@ -1,0 +1,7 @@
+Pense em uma pilha de pratos. O prato que volta vai para cima dos outros. Aqui ele
+volta, e os que estavam embaixo somem.
+~
+A vaga que chega vira a primeira da lista. Então a próxima dela tem que ser a que era a
+primeira até agora, guardada em pool->livres.
+~
+Fica: vaga->proxima = pool->livres;

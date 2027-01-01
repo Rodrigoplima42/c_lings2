@@ -1,0 +1,32 @@
+A web é texto
+
+O navegador abre uma conexão TCP na porta 80 e escreve:
+
+    $ GET /ola HTTP/1.1
+    Host: exemplo.com
+
+Depois, uma linha vazia. O servidor responde com uma linha de estado, os
+cabeçalhos, outra linha vazia e o corpo.
+
+Juntando isto com o servidor do exercício anterior, você tem um servidor web:
+troque o corpo por um arquivo lido do disco, e qualquer navegador mostra a
+página em http://127.0.0.1:porta/.
+
+Tirar o caminho da primeira linha é um sscanf com limite de tamanho:
+
+    char metodo[8], caminho[64];
+    int n = sscanf("GET /fotos HTTP/1.1", "%7s %63s", metodo, caminho);
+    printf("%d %s %s\n", n, metodo, caminho);     // 2 GET /fotos
+
+O 7 e o 63 impedem um pedido enorme de escrever fora do array. Foi com falhas
+assim que os primeiros vírus de rede se espalharam.
+
+O Content-Length conta bytes, e não letras. "Olá" tem 4:
+
+    printf("%zu\n", strlen("Olá"));     // 4
+
+Nos sites com https, tudo isto passa por dentro de uma conexão cifrada, mas o
+texto é o mesmo.
+
+Onde se erra: servir o caminho pedido sem conferir. Um pedido por
+/../../etc/passwd sairia da sua pasta.

@@ -1,0 +1,29 @@
+Um processo vira dois
+
+O filho recebe uma cópia da memória toda. Depois disso, um não vê as mudanças
+do outro:
+
+    int n = 1;
+    pid_t pid = fork();
+    if (pid == 0) {
+        n = 100;
+        _exit(0);
+    }
+    waitpid(pid, NULL, 0);
+    printf("%d\n", n);     // 1
+
+Copiar tudo parece caro, mas o Linux só copia de verdade a parte que alguém
+muda. É a cópia na escrita.
+
+Os arquivos abertos, ao contrário, são divididos: pai e filho escrevem na
+mesma saída.
+
+O filho costuma sair com _exit, e não com exit. O exit esvazia o que o printf
+ainda tinha guardado, e como a memória foi copiada, o mesmo texto sairia duas
+vezes.
+
+Sem um waitpid, a ordem entre os dois é qualquer uma.
+
+Onde se erra: um fork dentro de um laço em que o filho não sai. Ele também
+continua o laço e cria mais filhos, e em poucos segundos o computador trava.
+Este curso segura isso em 40 processos.

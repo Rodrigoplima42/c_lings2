@@ -1,0 +1,34 @@
+mmap
+
+Com read, o sistema copia os dados para um espaço seu. Com mmap, ele só anota
+que aquele trecho da memória corresponde ao arquivo. Cada página de 4 KB é
+lida quando alguém a toca pela primeira vez.
+
+Isso é bom para arquivos grandes, dos quais se usa um pedaço, e para pular de
+um lado para o outro. Os bancos de dados fazem isso. É também assim que o
+Linux carrega os programas.
+
+Sem arquivo nenhum, com MAP_ANONYMOUS, ele só pede memória, já zerada. É o que
+o malloc usa para blocos grandes:
+
+    int *v = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
+                  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    v[1000] = 5;
+    printf("%d %d\n", v[0], v[1000]);     // 0 5
+    munmap(v, 4096);
+
+Com MAP_SHARED | MAP_ANONYMOUS, a memória continua a mesma depois de um fork,
+e pai e filho podem conversar por ela:
+
+    int *n = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
+                  MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+    pid_t pid = fork();
+    if (pid == 0) {
+        *n = 42;
+        _exit(0);
+    }
+    waitpid(pid, NULL, 0);
+    printf("%d\n", *n);     // 42
+
+Onde se erra: comparar o resultado com NULL. Em caso de falha, o mmap devolve
+MAP_FAILED, que é -1.

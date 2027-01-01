@@ -1,0 +1,9 @@
+Você pede 15 pães, e o padeiro entrega os 4 que já saíram do forno. Quem quer os 15
+volta ao balcão até completar, ou até ele dizer que não vem mais.
+~
+Um while que continua enquanto lidos < tamanho. Cada volta guarda depois do que já veio
+(destino + lidos) e pede só o que falta (tamanho - lidos). Quando o read devolve 0 ou
+-1, acabou.
+~
+while (lidos < tamanho) { ssize_t n = read(fd, destino + lidos, tamanho - lidos); if (n
+<= 0) break; lidos += n; }

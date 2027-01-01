@@ -1,0 +1,32 @@
+Contagem de referências
+
+Cada objeto sabe quantos o usam. Segurar soma um, soltar tira um, e quem chega
+a zero libera. É assim que funcionam:
+
+- os arquivos abertos no Linux
+- os objetos do Python
+- o shared_ptr do C++ e o Rc do Rust
+
+Em C, quem soma e tira é você:
+
+    typedef struct {
+        int donos;
+    } Imagem;
+
+    static int liberadas = 0;
+
+    static void soltar(Imagem *i) {
+        if (--i->donos == 0) liberadas++;
+    }
+
+    Imagem foto = {.donos = 2};
+    soltar(&foto);
+    printf("%d\n", liberadas);     // 0
+    soltar(&foto);
+    printf("%d\n", liberadas);     // 1
+
+Escreva em cada função se ela pega uma referência nova ou só usa a de quem
+chamou. Quase todo defeito aqui vem de essa regra não estar clara.
+
+Onde se erra: dois objetos que seguram um ao outro. Nenhum chega a zero, e os
+dois vazam. O costume é um dos lados guardar um ponteiro comum, sem contar.

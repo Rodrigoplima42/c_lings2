@@ -1,0 +1,7 @@
+Na chamada da escola, o primeiro nome da lista é o da própria turma. Quem põe um aluno
+no lugar dele perde o aluno.
+~
+No main de qualquer programa, argv[0] é o nome do programa, e os argumentos começam em
+argv[1]. Aqui quem monta o argv é você. O echo ignora o argv[0].
+~
+Fica: {"echo", "bom dia", NULL}

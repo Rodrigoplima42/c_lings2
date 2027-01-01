@@ -1,0 +1,7 @@
+Uma carta chega com o selo, o carimbo e a mensagem em um papel só. Você quer só a
+mensagem.
+~
+Há macros que leem cada parte. WIFEXITED diz se o filho saiu por conta própria. A irmã
+dela, que dá o código, começa com WEXIT e termina com STATUS.
+~
+Fica: return WEXITSTATUS(estado);

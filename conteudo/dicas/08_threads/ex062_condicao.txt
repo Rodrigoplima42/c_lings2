@@ -1,0 +1,8 @@
+A campainha toca, e dois irmãos correm até a porta. O primeiro pega a única pizza. O
+segundo precisa olhar se ainda há pizza antes de tentar pegá-la.
+~
+Acordar quer dizer "algo mudou", e não "é a sua vez". Depois de acordar, a pergunta tem
+que ser feita de novo, quantas vezes for preciso. Que palavra do C repete enquanto algo
+for verdade?
+~
+Troque o if por while.

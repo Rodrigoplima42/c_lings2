@@ -1,0 +1,7 @@
+Os ovos são vendidos de 8 em 8. Quem precisa de 3 leva 8, quem precisa de 9 leva 16, e
+quem precisa de 8 leva 8 mesmo.
+~
+A divisão de inteiros joga fora o resto, então posicao / 8 * 8 desce até o múltiplo
+anterior. Para subir, some antes o quase suficiente: 7. Com 9: (9 + 7) / 8 * 8 dá 16.
+~
+Fica: return (posicao + 7) / 8 * 8;

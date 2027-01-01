@@ -1,0 +1,7 @@
+Você pediu uma pizza e, no mesmo instante, abriu a caixa vazia. Falta esperar o
+entregador.
+~
+Criar uma thread não espera por ela: as duas linhas seguem juntas. A função que espera
+tem "juntar" no nome, em inglês, join.
+~
+Depois do pthread_create: pthread_join(thread, NULL);

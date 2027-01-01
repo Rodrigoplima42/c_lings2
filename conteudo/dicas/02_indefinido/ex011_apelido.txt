@@ -1,0 +1,8 @@
+O compilador supõe que um crachá de "inteiro" nunca abre a sala de um float. Com base
+nisso, ele troca a ordem das coisas para ganhar tempo, e quem entrou com o crachá errado
+pode achar a sala vazia.
+~
+Copiar os bytes é sempre permitido. Crie uma variável do tipo que você quer e copie para
+dentro dela, com memcpy(&destino, &origem, sizeof destino).
+~
+Três linhas: uint32_t copia; depois memcpy(&copia, &numero, sizeof copia); e return copia;

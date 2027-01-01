@@ -1,0 +1,37 @@
+Corridas de dados
+
+saldo += 10 parece uma coisa só, mas são três: ler, somar e escrever. Outra
+thread pode entrar entre elas. Quando duas mexem no mesmo dado e ao menos uma
+escreve, sem combinação, há uma corrida de dados, e em C isso é comportamento
+indefinido.
+
+O pior é que quase sempre dá certo. O usleep do exercício existe só para o
+erro aparecer toda vez.
+
+Um mutex é uma fechadura. Quem chega e a encontra trancada espera:
+
+    static pthread_mutex_t porta = PTHREAD_MUTEX_INITIALIZER;
+    static int total = 0;
+
+    static void *somar_mil(void *dado) {
+        for (int i = 0; i < 1000; i++) {
+            pthread_mutex_lock(&porta);
+            total++;
+            pthread_mutex_unlock(&porta);
+        }
+        return dado;
+    }
+
+    pthread_t t[4];
+    for (int i = 0; i < 4; i++) pthread_create(&t[i], NULL, somar_mil, NULL);
+    for (int i = 0; i < 4; i++) pthread_join(t[i], NULL);
+    printf("%d\n", total);     // 4000
+
+O mutex não sabe o que protege. Isso é um acordo seu: todo lugar que usa o
+dado precisa da mesma fechadura. Anote ao lado dela o que ela guarda.
+
+Tranque pelo menor tempo possível. Com a porta fechada, as outras esperam.
+
+Para achar corridas em um programa de verdade, compile com -fsanitize=thread.
+
+Onde se erra: trancar quem escreve e esquecer quem lê.

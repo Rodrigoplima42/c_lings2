@@ -1,0 +1,7 @@
+Você segura a mão de alguém no escuro e quer achar os pés. A mão não é o começo da
+pessoa, mas está sempre à mesma distância dele.
+~
+Essa distância é offsetof(Pessoa, elo), em bytes. Para recuar em bytes, o ponteiro
+precisa antes virar char *. O resultado volta a ser um Pessoa *.
+~
+Fica: return (Pessoa *)((char *)elo - offsetof(Pessoa, elo));

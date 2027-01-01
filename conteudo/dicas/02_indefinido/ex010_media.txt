@@ -1,0 +1,7 @@
+Para achar o meio entre o km 2000 e o km 2100 de uma estrada, ninguém soma 4100 e
+divide. Anda-se metade do caminho que falta, a partir do primeiro.
+~
+A distância entre os dois nunca é maior que o maior deles, então cabe. Entre 10 e 20, a
+distância é 10, metade é 5, e 10 + 5 dá 15.
+~
+Fica: inicio + (fim - inicio) / 2

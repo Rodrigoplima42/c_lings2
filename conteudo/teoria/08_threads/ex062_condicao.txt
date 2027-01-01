@@ -1,0 +1,42 @@
+Variáveis de condição
+
+Um mutex resolve "um por vez". A condição resolve "espere até que". Sem ela, a
+thread ficaria trancando e destrancando só para olhar, gastando processador.
+
+pthread_cond_wait faz três coisas: destranca a porta, dorme e, ao acordar,
+tranca de novo. Por isso recebe também o mutex.
+
+O while é obrigatório por dois motivos:
+
+- outra thread pode ter passado na frente
+- o sistema pode acordar a thread sem motivo nenhum, e isso é permitido
+
+O modelo é sempre este:
+
+    static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+    static pthread_cond_t mudou = PTHREAD_COND_INITIALIZER;
+    static bool pronto = false;
+
+    static void *avisar(void *dado) {
+        pthread_mutex_lock(&m);
+        pronto = true;
+        pthread_cond_signal(&mudou);
+        pthread_mutex_unlock(&m);
+        return dado;
+    }
+
+    pthread_t t;
+    pthread_create(&t, NULL, avisar, NULL);
+    pthread_mutex_lock(&m);
+    while (!pronto) pthread_cond_wait(&mudou, &m);
+    pthread_mutex_unlock(&m);
+    pthread_join(t, NULL);
+    printf("%d\n", pronto);     // 1
+
+Funciona mesmo que o aviso venha antes da espera, porque quem conta é a
+variável pronto, e não o aviso.
+
+signal acorda uma, broadcast acorda todas.
+
+Onde se erra: avisar sem ter mudado nada que a outra possa conferir. Um aviso
+que ninguém está esperando se perde.

@@ -1,0 +1,8 @@
+Imagine um trem. Você quer andar de engate em engate até achar o vagão certo. A linha
+atual não anda: ela solta o engate e joga fora o vagão que deveria ficar.
+~
+Com um * na frente, muda-se a seta que está dentro da lista. Sem ele, muda-se só para
+qual seta você está olhando. Andar é olhar para a próxima seta, que mora dentro do nó
+atual.
+~
+Guarde o endereço da próxima seta: seta = &(*seta)->proximo;

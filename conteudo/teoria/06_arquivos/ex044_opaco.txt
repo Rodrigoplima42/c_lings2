@@ -1,0 +1,34 @@
+Tipos opacos
+
+typedef struct Conta Conta; diz que o tipo existe, e mais nada. Com isso dá
+para ter um Conta *, porque todo ponteiro tem o mesmo tamanho, mas não para
+criar uma Conta nem ler um campo.
+
+É o "private" do C. O exemplo que você já usa é o FILE: ninguém sabe o que há
+dentro, e ninguém precisa saber.
+
+    FILE *nenhum = fopen("nao/existe", "r");
+    printf("%d\n", nenhum == NULL);     // 1
+
+O que se ganha:
+
+- só conta.c pode estragar uma conta, então é lá que se procura o defeito
+- dá para mudar os campos sem recompilar quem usa
+- o .h fica curto, e mostra só o que interessa
+
+O preço é que o objeto precisa nascer com malloc dentro do módulo, já que quem
+está fora não sabe o tamanho. Por isso o par abrir e fechar.
+
+Dentro do módulo, o struct é comum:
+
+    typedef struct Pilha Pilha;
+
+    struct Pilha {
+        int itens[10], quantos;
+    };
+
+    Pilha p = {.quantos = 2};
+    printf("%d\n", p.quantos);     // 2
+
+Onde se erra: copiar o struct para dentro do .h "só para ver um campo". Todo o
+ganho se perde.

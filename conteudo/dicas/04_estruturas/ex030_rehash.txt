@@ -1,0 +1,7 @@
+Em um arquivo com 4 gavetas, a ficha 5 fica na gaveta 1. Com 8 gavetas, todos vão
+procurá-la na gaveta 5. Não adianta levá-la para a gaveta 1 nova.
+~
+A função tem usa numero % baldes para saber onde procurar. Quem muda a ficha precisa da
+mesma conta, com o número de baldes da tabela nova.
+~
+Fica: unsigned lugar = f->numero % para;

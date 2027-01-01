@@ -1,0 +1,30 @@
+Sinais
+
+Um sinal interrompe o programa em qualquer ponto, roda uma função sua e volta.
+Ctrl+C manda SIGINT, o kill manda SIGTERM, um acesso inválido gera SIGSEGV.
+
+    static volatile sig_atomic_t vezes = 0;
+
+    static void contar(int s) { (void)s; vezes++; }
+
+    signal(SIGUSR1, contar);
+    raise(SIGUSR1);
+    raise(SIGUSR1);
+    printf("%d\n", (int)vezes);     // 2
+
+Como a interrupção pode vir no meio de um malloc ou de um printf, a função do
+sinal não pode chamar quase nada: se ela também chamasse malloc, encontraria
+tudo pela metade. O seguro é só mudar uma variável e deixar o programa olhar
+para ela. write e _exit são permitidos.
+
+volatile proíbe o compilador de guardar o valor em um registrador. Ele não
+serve para threads: para isso há os atômicos, que você vai ver adiante.
+
+Em programas novos, prefira sigaction a signal: ela se comporta igual em todo
+Unix, e deixa escolher o que fazer com as chamadas interrompidas.
+
+SIGKILL, o 9, não pode ser tratado. Por isso o kill -9 funciona sempre, e por
+isso o programa não tem como se despedir.
+
+Onde se erra: testar só sem otimização. O laço sem volatile funciona, e para
+de funcionar na versão final.

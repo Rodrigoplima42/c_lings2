@@ -1,0 +1,20 @@
+Dois lugares, duas proibições
+
+    int a = 1, b = 2;
+    const int *leitor = &a;     // não muda o valor, mas pode apontar para outro
+    int *const fixo = &a;       // muda o valor, mas aponta sempre para o mesmo
+    leitor = &b;
+    *fixo = 10;
+    printf("%d %d\n", *leitor, a);     // 2 10
+
+O truque é ler da direita para a esquerda, a partir do nome:
+
+- const int *p: p é um ponteiro para um int const
+- int *const p: p é um ponteiro const para um int
+- const int *const p: as duas coisas
+
+O nome de um array se comporta como o segundo caso: dá para mudar o que está
+nele, mas não fazê-lo apontar para outro lugar.
+
+Onde se erra: achar que const int * e int const * são diferentes. São iguais.
+O que importa é o lado do asterisco.

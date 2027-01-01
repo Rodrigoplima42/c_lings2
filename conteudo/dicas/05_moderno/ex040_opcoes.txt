@@ -1,0 +1,8 @@
+Um formulário que já vem preenchido, e a pessoa risca só o que quer mudar. Aqui o
+formulário vem em branco, e o que não foi escrito vale 0.
+~
+Em um struct criado com { }, dá para citar o mesmo campo duas vezes, e vale a última.
+Então os valores comuns vêm antes, e __VA_ARGS__, que é o que a pessoa escreveu, vem
+depois.
+~
+Fica: (Opcoes){.porta = 80, .tentativas = 3, __VA_ARGS__}

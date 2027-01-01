@@ -1,0 +1,32 @@
+Arenas
+
+O malloc procura um espaço livre, anota o tamanho e precisa de um free para
+cada pedido. Uma arena só soma um número:
+
+    static char gaveta[1000];
+    static size_t marca = 0;
+
+    static char *copiar(const char *texto) {
+        size_t n = strlen(texto) + 1;
+        char *novo = memcpy(gaveta + marca, texto, n);
+        marca += n;
+        return novo;
+    }
+
+    char *a = copiar("sol");
+    char *b = copiar("lua");
+    printf("%s %s %zu\n", a, b, marca);     // sol lua 8
+    marca = 0;
+
+Ela serve quando muitas coisas nascem em momentos diferentes, mas morrem
+juntas:
+
+- um quadro de um jogo
+- um pedido que chega a um servidor
+- a leitura de um arquivo
+
+Não há como esquecer um free, porque não há free. Muitos programas rápidos,
+como jogos e compiladores, trabalham quase só assim.
+
+Onde se erra: guardar um ponteiro para uma fatia e usá-lo depois de esvaziar a
+arena. A memória continua lá, mas já com os dados de outro.

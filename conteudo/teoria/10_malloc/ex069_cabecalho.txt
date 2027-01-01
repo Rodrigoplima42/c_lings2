@@ -1,0 +1,27 @@
+Como o free sabe o tamanho?
+
+free recebe só um endereço. O tamanho está escrito logo antes dele, em um
+cabeçalho que o malloc pôs ali. Quase todo malloc funciona assim:
+
+    $ memória:  [ cabeçalho | dados ][ cabeçalho | dados ] ...
+                            ^ o endereço que você recebe
+
+Por isso, um malloc(1) gasta bem mais de 1 byte, e muitos pedidos pequenos
+desperdiçam memória. E por isso escrever antes do começo dos dados é tão
+grave: estraga a etiqueta, e o free se perde.
+
+Somar em um ponteiro anda de item em item, e não de byte em byte:
+
+    typedef struct {
+        size_t a, b;
+    } Par;
+
+    Par pares[3];
+    printf("%td\n", (char *)(pares + 1) - (char *)pares);     // 16
+
+Nas próximas peças, este malloc vai aprender a alinhar, devolver,
+reaproveitar, dividir, juntar e crescer. No fim, um programa de verdade usa o
+seu.
+
+Onde se erra: bloco + sizeof(Bloco). Como bloco é um Bloco *, isso pula 16
+blocos, e não 16 bytes.

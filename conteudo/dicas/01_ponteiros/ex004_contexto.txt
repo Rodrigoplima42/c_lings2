@@ -1,0 +1,7 @@
+A mochila chega sem etiqueta. Quem a encheu, o main, sabe o que pôs: o endereço de um
+int. Quem a abre também precisa saber, porque o compilador não sabe.
+~
+Um void * não tem tamanho nem tipo, então * não funciona nele. Antes, guarde-o em um
+ponteiro do tipo certo. Não precisa de conversão: double *media = mochila;
+~
+Duas linhas: int *total = contexto; e depois *total += numero;

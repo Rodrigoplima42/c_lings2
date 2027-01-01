@@ -1,0 +1,7 @@
+Na biblioteca, um livro que já está na estante não pode ser devolvido de novo. Basta
+olhar a ficha dele antes de carimbar.
+~
+A ficha tem um campo livre. Se ele já é verdade quando alguém chama devolver, é a
+segunda vez.
+~
+Fica: if (b->livre) return false;

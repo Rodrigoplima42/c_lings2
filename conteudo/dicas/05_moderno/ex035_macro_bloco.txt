@@ -1,0 +1,8 @@
+A macro é só uma troca de texto. Escreva no papel como fica o if depois da troca: há
+dois comandos soltos entre ele e o else.
+~
+Chaves juntam comandos, mas { ... }; com o ponto e vírgula de quem chama ainda quebra o
+else. É preciso algo que aceite chaves e termine pedindo um ponto e vírgula. Um laço do
+... while faz isso.
+~
+Um laço que roda uma vez só: do { a = 0; b = 0; } while (0), sem ponto e vírgula no fim.

@@ -1,0 +1,29 @@
+Qual bloco escolher
+
+Esta busca para no primeiro que serve (first fit). Há outras ideias:
+
+- o menor que serve (best fit): desperdiça menos, mas olha a lista toda
+- listas separadas por tamanho: vai direto à lista certa
+
+Veja a diferença entre as duas primeiras com um pedido de 30:
+
+    int livres[] = {100, 32, 64};
+    int primeiro = -1, melhor = -1;
+    for (int i = 0; i < 3; i++) {
+        if (livres[i] < 30) continue;
+        if (primeiro < 0) primeiro = livres[i];
+        if (melhor < 0 || livres[i] < melhor) melhor = livres[i];
+    }
+    printf("%d %d\n", primeiro, melhor);     // 100 32
+
+O malloc da glibc usa a terceira: tem dezenas de listas, e para tamanhos
+pequenos o bloco certo sai na primeira olhada.
+
+A nossa lista passa por todos os blocos, livres ou não. Com milhares deles,
+fica lenta. É o preço da simplicidade, e a teoria da peça 8 volta a isso.
+
+Repare que o bloco reaproveitado ainda tem os dados de antes. Por isso se diz
+que o malloc entrega lixo, e por isso senhas devem ser apagadas antes do free.
+
+Onde se erra: achar que o free devolve a memória ao sistema. Em geral ela fica
+com o programa, à espera do próximo malloc.

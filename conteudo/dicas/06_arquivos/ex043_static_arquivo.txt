@@ -1,0 +1,7 @@
+Duas famílias podem ter um filho chamado João, desde que cada um atenda só dentro da
+própria casa.
+~
+Em som.c, a preparar já é só de casa. Compare a linha dela com a de tela.c: há uma
+palavra a mais.
+~
+Ponha static na frente: static int preparar(void) { ... }

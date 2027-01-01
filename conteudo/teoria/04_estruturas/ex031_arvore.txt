@@ -1,0 +1,33 @@
+Por que a altura importa
+
+Cada passo descarta metade do que falta. Em uma árvore bem distribuída com um
+milhão de itens, achar um leva uns 20 passos:
+
+    int altura = 0;
+    for (int itens = 1000000; itens > 0; itens /= 2) altura++;
+    printf("%d\n", altura);     // 20
+
+Mas a forma depende da ordem de chegada. Se os números vierem já ordenados,
+todos vão para a direita, e a árvore vira uma lista, com um milhão de passos.
+É o que acontecia no original deste exercício.
+
+Para evitar isso, existem árvores que se arrumam sozinhas ao inserir, como a
+rubro-negra, usada no map do C++ e no kernel do Linux.
+
+Percorrer "esquerda, nó, direita" dá os valores em ordem:
+
+    typedef struct N {
+        int v;
+        struct N *e, *d;
+    } N;
+
+    static int menor(const N *n) { return n->e == NULL ? n->v : menor(n->e); }
+
+    N a = {20}, c = {80}, b = {50, &a, &c};
+    printf("%d\n", menor(&b));     // 20
+
+É a vantagem sobre a tabela hash, que é mais rápida, mas não tem ordem
+nenhuma.
+
+Onde se erra: valores repetidos. Decida o que fazer: ignorar, contar ou mandar
+sempre para o mesmo lado, como aqui.

@@ -1,0 +1,28 @@
+static fora de uma função
+
+Por padrão, toda função é visível para o programa inteiro. Com static, ela só
+existe dentro do seu .c. A palavra tem dois sentidos, conforme o lugar:
+
+- fora das funções: "só este arquivo vê"
+- em uma variável dentro de uma função: "não some entre uma chamada e outra"
+
+    static int proximo(void) {
+        static int ultimo = 0;
+        return ++ultimo;
+    }
+
+    proximo();
+    proximo();
+    printf("%d\n", proximo());     // 3
+
+O bom costume é pôr static em tudo o que não está no .h. As vantagens:
+
+- nenhum choque de nomes, nem com as bibliotecas
+- o gcc avisa quando a função não é usada por ninguém
+- ele pode otimizar mais, porque sabe quem são todos os que a chamam
+
+O C não tem namespaces. Por isso o que é público ganha um prefixo, como em
+SDL_Init ou sqlite3_open.
+
+Onde se erra: chamar uma função sua de read, write ou index. Sem static, ela
+toma o lugar da função do sistema, e coisas estranhas acontecem.

@@ -1,0 +1,9 @@
+O qsort não entrega a fruta: entrega o número da prateleira em que está a etiqueta dela.
+Falta um passo, ir à prateleira e ler a etiqueta.
+~
+Para um array de int, o parâmetro é um const int *, e o valor é *(const int *)a. A regra
+é a mesma: um ponteiro para o tipo do item, com um * na frente. Qual é o tipo do item de
+frutas?
+~
+O item é um const char *, e um ponteiro para ele é const char *const *. Fica: *(const
+char *const *)a, e o mesmo com b.

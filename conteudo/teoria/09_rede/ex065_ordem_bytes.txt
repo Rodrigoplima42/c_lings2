@@ -1,0 +1,33 @@
+Little-endian e big-endian
+
+Há dois jeitos de guardar um número de vários bytes:
+
+- o menos importante primeiro (little-endian): Intel, AMD e quase todo ARM
+- o mais importante primeiro (big-endian): o combinado da internet
+
+    uint16_t n = 0x1234;
+    const unsigned char *b = (const unsigned char *)&n;
+    printf("%x %x\n", b[0], b[1]);     // 34 12
+    uint16_t r = htons(n);
+    b = (const unsigned char *)&r;
+    printf("%x %x\n", b[0], b[1]);     // 12 34
+
+As quatro funções:
+
+- htons e htonl: daqui para a rede, com 16 e 32 bits
+- ntohs e ntohl: da rede para cá
+
+Em um computador big-endian elas não fazem nada, e o mesmo código serve para
+os dois.
+
+O endereço IP também vai na ordem da rede. O inet_pton já entrega convertido:
+
+    struct in_addr ip;
+    inet_pton(AF_INET, "10.0.0.7", &ip);
+    printf("%u\n", ntohl(ip.s_addr) & 255);     // 7
+
+Texto não tem esse problema: cada letra é um byte, ou uma sequência com ordem
+fixa.
+
+Onde se erra: converter duas vezes, ou esquecer dos dois lados. Se cliente e
+servidor esquecem juntos, tudo parece funcionar, na porta errada.

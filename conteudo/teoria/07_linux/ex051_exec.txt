@@ -1,0 +1,32 @@
+fork e exec, a dupla
+
+No Linux, criar um processo e trocar o programa são duas coisas separadas.
+Assim, entre uma e outra, o filho pode se arrumar: mudar de pasta,
+redirecionar a saída, baixar as permissões. É o que o shell faz a cada
+comando.
+
+O exec não volta. O programa antigo deixa de existir, e o número do processo
+continua o mesmo. Por isso, a linha depois dele só roda em caso de falha:
+
+    pid_t pid = fork();
+    if (pid == 0) {
+        execlp("programa-que-nao-existe", "x", (char *)NULL);
+        _exit(127);
+    }
+    int e;
+    waitpid(pid, &e, 0);
+    printf("%d\n", WEXITSTATUS(e));     // 127
+
+127 é o código que o shell usa para "comando não encontrado".
+
+A família muda pelas letras do nome:
+
+- l: os argumentos vão um a um. v: vão em um array
+- p: procura o programa nas pastas do PATH
+- e: recebe também as variáveis de ambiente
+
+Nos dois jeitos, o fim é marcado com NULL.
+
+Onde se erra: montar um comando como texto e usar system(). Se um pedaço vier
+de fora, como "; rm -rf ~", o shell obedece. Com exec, um argumento é só um
+argumento.

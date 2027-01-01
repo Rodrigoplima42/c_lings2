@@ -1,0 +1,7 @@
+Você já fez isto na arena: os ovos que só se vendem em caixas. Lá a caixa tinha 8, e
+aqui tem 16.
+~
+A conta é (n + passo - 1) / passo * passo. Faça-a logo no começo, e guarde o resultado
+na própria variável tamanho.
+~
+Fica: tamanho = (tamanho + 15) / 16 * 16;

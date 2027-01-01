@@ -1,0 +1,30 @@
+Inicializadores com nome
+
+Desde 1999, os campos podem ser citados pelo nome, em qualquer ordem. O que
+não é citado vira 0, false ou NULL:
+
+    typedef struct {
+        int x, y, z;
+    } Ponto;
+
+    Ponto p = {.z = 3, .x = 1};
+    printf("%d %d %d\n", p.x, p.y, p.z);     // 1 0 3
+
+Nos arrays, cita-se a posição:
+
+    const char *dias[7] = {[0] = "dom", [6] = "sab"};
+    printf("%s %d\n", dias[6], dias[3] == NULL);     // sab 1
+
+(Ponto){...}, com o tipo entre parênteses, é um literal composto. Cria um
+valor sem nome, que pode ir direto para uma função:
+
+    static int soma(Ponto q) { return q.x + q.y + q.z; }
+
+    printf("%d\n", soma((Ponto){.y = 5}));     // 5
+
+Juntando os dois com uma macro de argumentos variáveis, o C ganha parâmetros
+com nome e valor padrão, como no Python. Bibliotecas novas, como as de jogos,
+usam bastante.
+
+Onde se erra: um literal composto criado dentro de uma função some no fim do
+bloco, como qualquer variável. Não devolva o endereço dele.

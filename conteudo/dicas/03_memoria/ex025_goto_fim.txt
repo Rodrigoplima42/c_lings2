@@ -1,0 +1,7 @@
+O hóspede que sai pela janela não passa na recepção, e a conta fica aberta. Todos
+precisam sair pela mesma porta.
+~
+A linha de baixo, a do copia_b, já faz do jeito certo. total já vale -1 desde o começo,
+então não é preciso dizer o valor de novo.
+~
+Troque return -1; por goto fim;

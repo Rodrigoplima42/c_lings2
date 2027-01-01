@@ -1,0 +1,7 @@
+A recepção atende e passa a ligação para um ramal. Quem continua falando com a recepção
+não fala com o cliente.
+~
+accept devolve um descritor novo a cada cliente que chega. É por ele que se lê e se
+escreve. O ouvinte volta a esperar o próximo.
+~
+Troque ouvinte por cliente dentro do read.

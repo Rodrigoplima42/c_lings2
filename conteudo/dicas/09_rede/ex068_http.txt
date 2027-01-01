@@ -1,0 +1,7 @@
+Em uma carta, pula-se uma linha entre o "Prezada Ana," e o texto. Aqui a linha foi
+esquecida, e tudo virou cabeçalho.
+~
+No HTTP, cada linha acaba com \r\n. Uma linha vazia é só isso, sem nada antes. Textos
+entre aspas, um depois do outro, se juntam em um só.
+~
+Depois da linha do Content-Length, acrescente: "\r\n"

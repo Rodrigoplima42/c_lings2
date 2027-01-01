@@ -1,0 +1,6 @@
+No banco, você não abre o cofre para ver quanto tem. Pergunta no caixa.
+~
+O programa só conhece o que está em conta.h. Entre as quatro funções de lá, uma recebe a
+conta e devolve um int.
+~
+Fica: int saldo = conta_saldo(ana);

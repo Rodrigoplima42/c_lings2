@@ -1,0 +1,28 @@
+Uma falha de segurança clássica
+
+Um programa lê de um arquivo "esta imagem tem N pontos", pede N * 4 bytes e
+copia N pontos. Com o N certo, a conta dá a volta:
+
+    size_t n = SIZE_MAX / 4 + 2;
+    printf("%zu\n", n * 4);     // 4
+
+São pedidos 4 bytes, e a cópia escreve bilhões por cima do que houver. Por
+isso, prefira calloc(n, tamanho) a malloc(n * tamanho): a conferência já está
+lá dentro.
+
+O gcc tem uma função que multiplica e diz se coube:
+
+    size_t total;
+    bool passou = __builtin_mul_overflow(n, (size_t)4, &total);
+    printf("%d\n", passou);     // 1
+
+O calloc de verdade tem outro truque. A memória que acabou de vir do sistema
+já está zerada, e ele sabe disso. Para blocos grandes, não zera de novo, e por
+isso calloc pode ser mais rápido que malloc com memset.
+
+E sobre a busca lenta da peça 4: um alocador completo guarda só os livres em
+uma lista, com os ponteiros dentro da própria área livre, como as vagas do seu
+pool.
+
+Onde se erra: achar que zero serve para tudo. Em quase todo computador, NULL e
+0.0 são bytes zero, mas é bom saber que o C não promete.

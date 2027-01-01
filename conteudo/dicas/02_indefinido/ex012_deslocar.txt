@@ -1,0 +1,7 @@
+A esteira tem 32 casas, e você pede que a peça ande 40. O destino é grande, mas quem
+anda é a peça, e ela está na esteira curta.
+~
+O tipo de uma conta com << vem só do lado esquerdo. O fato de o resultado ir para um
+uint64_t não muda nada. É o 1 que precisa nascer com 64 bits, como em 1L ou 1ULL.
+~
+Troque o 1 por UINT64_C(1), ou por 1ULL: UINT64_C(1) << bit

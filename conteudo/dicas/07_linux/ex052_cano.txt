@@ -1,0 +1,8 @@
+Uma torneira com dois registros. Um foi fechado, mas o outro continua aberto. Quem está
+com o balde não tem como saber que não vem mais água.
+~
+O fork copiou também as pontas do cano: agora há duas de escrever, uma em cada processo.
+A do filho se fecha quando ele sai. A outra está na mão do próprio pai, que está
+esperando.
+~
+Antes de ler: close(cano[1]);

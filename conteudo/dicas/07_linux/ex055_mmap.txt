@@ -1,0 +1,6 @@
+Corrigir a fotocópia não muda o documento original.
+~
+Há dois modos. Em um, as mudanças são particulares, e somem com o programa. No outro,
+são divididas com o arquivo e com quem mais o tiver aberto. Dividir, em inglês, é share.
+~
+Troque MAP_PRIVATE por MAP_SHARED.

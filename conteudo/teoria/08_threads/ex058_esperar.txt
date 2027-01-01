@@ -1,0 +1,33 @@
+join
+
+pthread_join para quem chama até a thread acabar. Ele também garante que tudo
+o que ela escreveu na memória já pode ser lido. Dormir um pouco, com sleep,
+não dá essa garantia: é uma aposta.
+
+O segundo argumento recebe o que a thread devolveu com return:
+
+    static void *buscar(void *dado) {
+        (void)dado;
+        return "achei";
+    }
+
+    pthread_t t;
+    void *resposta;
+    pthread_create(&t, NULL, buscar, NULL);
+    pthread_join(t, &resposta);
+    printf("%s\n", (char *)resposta);     // achei
+
+Não devolva o endereço de uma variável da própria thread: a pilha dela some
+junto com ela.
+
+Uma thread que ninguém vai esperar pode ser solta com pthread_detach. Sem join
+e sem detach, um pouco de memória fica presa.
+
+Quando o main termina, o programa acaba, e leva junto todas as threads, mesmo
+no meio do trabalho.
+
+Para dividir uma conta grande, cada thread soma a sua parte em um lugar só
+dela, e o main junta tudo depois dos joins. Assim, ninguém disputa nada.
+
+Onde se erra: criar e esperar dentro do mesmo laço. Cada thread só começa
+quando a anterior acaba, e o programa fica mais lento do que com uma só.

@@ -1,0 +1,7 @@
+Escrever a giz em cima de uma frase sem apagar o quadro: o começo é novo, e o resto é o
+que já estava.
+~
+O open recebe pedidos somados com |. Já há dois: só escrever, e criar se não existir.
+Falta um terceiro, que corta o arquivo para tamanho zero. Em inglês, cortar é truncate.
+~
+Acrescente O_TRUNC: O_WRONLY | O_CREAT | O_TRUNC

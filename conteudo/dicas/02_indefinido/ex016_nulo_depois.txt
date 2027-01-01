@@ -1,0 +1,7 @@
+Olhar se a piscina tem água depois de pular não ajuda. As duas linhas estão certas, mas
+na ordem errada.
+~
+lista->quantos já vai até o endereço. Se ele é NULL, o programa cai ali e nunca chega ao
+if.
+~
+Troque as duas linhas de lugar: primeiro o if, depois int quantos = lista->quantos;

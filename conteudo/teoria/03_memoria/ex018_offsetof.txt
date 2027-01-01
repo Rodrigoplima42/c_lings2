@@ -1,0 +1,20 @@
+offsetof
+
+    typedef struct {
+        char sigla;
+        int ano;
+        short mes;
+    } Data;
+
+    printf("%zu %zu\n", offsetof(Data, ano), offsetof(Data, mes));     // 4 8
+    printf("%zu\n", sizeof(Data));     // 12
+
+O ano pulou 3 bytes depois da sigla, e o fim ganhou 2.
+
+Uma tabela de campos como a do exercício é o modo de o C "olhar para si
+mesmo": serve para ler arquivos de configuração, gravar structs em JSON ou
+montar telas, sem um if para cada campo.
+
+Onde se erra: gravar o struct inteiro em um arquivo com fwrite e ler em outro
+computador. Os buracos e o tamanho dos tipos podem ser outros. Grave campo por
+campo.

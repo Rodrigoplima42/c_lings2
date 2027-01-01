@@ -1,0 +1,7 @@
+Dois amigos trazem a mesma notícia, e você anota duas vezes. Quem entrega a notícia pode
+avisar: "se já me ouviu, ignore".
+~
+O #include é só copiar e colar. O programa cola ponto.h, e depois cola forma.h, que cola
+ponto.h de novo. O forma.h já se protege com uma linha no alto.
+~
+Ponha #pragma once no começo de ponto.h.

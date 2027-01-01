@@ -1,0 +1,7 @@
+Trocar a placa da porta 1 para levar à sala do arquivo. Aqui se fez o contrário: a placa
+do arquivo passou a levar à porta 1.
+~
+Leia dup2(a, b) como "b passa a ser uma cópia de a". O echo escreve sempre no 1, então é
+o 1 que precisa mudar.
+~
+Fica: dup2(fd, 1);

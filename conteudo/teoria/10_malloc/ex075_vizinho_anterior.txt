@@ -1,0 +1,27 @@
+Achar o vizinho da esquerda
+
+Ir para a direita é fácil: o tamanho diz onde o próximo começa. Para a
+esquerda, é preciso ter anotado. Aqui há um ponteiro a mais no cabeçalho.
+
+O malloc da glibc usa um truque de Donald Knuth, dos anos 60: o tamanho é
+repetido no fim do bloco. Quem está à direita olha os bytes logo antes de si e
+descobre quanto recuar:
+
+    size_t memoria[6] = {2, 0, 0, 2, 9, 9};
+    size_t *meu = &memoria[4];
+    size_t tamanho_do_anterior = meu[-1];
+    printf("%td\n", (meu - tamanho_do_anterior - 2) - memoria);     // 0
+
+Como esse número só importa se o bloco está livre, ele mora dentro do espaço
+dos dados, e não custa nada a quem está usando.
+
+Com os dois lados cobertos, vale um invariante novo: nunca há dois livres
+seguidos. Quem devolve tudo acaba com um bloco só, do tamanho da área.
+
+    bool livres[] = {true, false, true, false};
+    bool certo = true;
+    for (int i = 0; i < 3; i++) certo = certo && !(livres[i] && livres[i + 1]);
+    printf("%d\n", certo);     // 1
+
+Onde se erra: esquecer de corrigir o anterior de quem vem depois, a última
+linha de juntar. A lista fica certa na ida e errada na volta.

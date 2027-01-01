@@ -1,0 +1,32 @@
+Threads
+
+Uma thread é outra linha de execução dentro do mesmo programa. Ao contrário do
+fork, não há cópia: todas veem a mesma memória.
+
+    static void *somar(void *dado) {
+        int *v = dado;
+        v[2] = v[0] + v[1];
+        return NULL;
+    }
+
+    int conta[3] = {20, 22, 0};
+    pthread_t t;
+    pthread_create(&t, NULL, somar, conta);
+    pthread_join(t, NULL);
+    printf("%d\n", conta[2]);     // 42
+
+pthread_create recebe a função e um void * com os dados, como no exercício do
+contexto. pthread_join espera a thread acabar.
+
+O dado precisa continuar vivo e parado até a thread usá-lo. Serve:
+
+- um array que dura até o join
+- um malloc para cada uma, que a própria thread libera
+
+Não serve uma variável que o laço muda, nem uma de uma função que já voltou.
+
+Para compilar, use gcc -pthread. Este curso já usa.
+
+Onde se erra: criar uma thread por tarefa quando há milhares de tarefas. Cada
+uma custa memória e tempo. O costume é criar umas poucas, perto do número de
+núcleos do processador, e dar trabalho a elas.

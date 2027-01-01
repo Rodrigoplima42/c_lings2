@@ -1,0 +1,30 @@
+Deadlock
+
+O nome em português é impasse, ou abraço mortal. Precisa de um círculo: A
+espera B, e B espera A. Se todos pegam as fechaduras na mesma ordem, não há
+como fechar o círculo.
+
+A ordem pode ser qualquer uma, desde que seja sempre a mesma: um número, a
+ordem alfabética, ou o endereço do próprio objeto:
+
+    static int chaves[2];
+
+    static int *primeiro(int *a, int *b) {
+        return (uintptr_t)a < (uintptr_t)b ? a : b;
+    }
+
+    int *p = primeiro(&chaves[1], &chaves[0]);
+    printf("%d\n", p == &chaves[0]);     // 1
+    printf("%d\n", primeiro(&chaves[0], &chaves[1]) == p);     // 1
+
+Outras saídas:
+
+- uma fechadura só para tudo: simples, e as threads esperam mais
+- pthread_mutex_trylock, que não espera: se não conseguir a segunda, solte a
+  primeira e tente de novo
+
+Um programa parado, sem gastar processador, costuma ser isto. Com o gdb, o
+comando "thread apply all bt" mostra onde cada uma está esperando.
+
+Onde se erra: transferir de uma conta para ela mesma. A mesma fechadura seria
+trancada duas vezes, e a thread esperaria por si mesma.

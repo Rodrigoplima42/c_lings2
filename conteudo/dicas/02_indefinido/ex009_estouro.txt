@@ -1,0 +1,7 @@
+Para saber se mais um passageiro cabe no elevador, não se põe a pessoa dentro para ver
+se o cabo aguenta. Compara-se com o espaço que ainda sobra.
+~
+O espaço que sobra em um int que já tem b é INT_MAX - b. Essa conta nunca estoura,
+porque b é positivo. Em um copo de 200 ml: cabe se o que vou pôr <= 200 - o que já tem.
+~
+Fica: if (a > INT_MAX - b) return false;

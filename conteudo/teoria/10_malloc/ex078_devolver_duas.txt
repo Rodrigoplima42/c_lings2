@@ -1,0 +1,34 @@
+Por que um free duplo é tão grave
+
+Se o mesmo bloco entra duas vezes na lista de livres, dois pedidos diferentes
+podem recebê-lo. Dois donos, uma memória:
+
+    int memoria = 0;
+    int *idade = &memoria, *preco = &memoria;
+    *idade = 30;
+    *preco = 5;
+    printf("%d\n", *idade);     // 5
+
+Um atacante que controla um deles muda o outro. Muitas invasões de navegadores
+começam assim, ou com o uso depois do free, que é o mesmo problema.
+
+O selo é uma ideia simples: um número improvável, escrito na etiqueta. Se ele
+não está lá, o endereço está errado, ou alguém escreveu por cima. Não é uma
+garantia, só uma boa chance de perceber.
+
+O malloc da glibc tem conferências parecidas, e para o programa com mensagens
+como "free(): double free detected". Ferramentas como o -fsanitize=address vão
+além: não reaproveitam a memória logo, e cercam cada bloco de zonas proibidas.
+O vigia deste curso faz algo assim. Leia lib/vigia.c: agora você entende quase
+tudo.
+
+Um costume que ajuda é esquecer o endereço logo depois:
+
+    int *p = malloc(sizeof *p);
+    free(p);
+    p = NULL;
+    free(p);     // não faz nada
+    printf("%d\n", p == NULL);     // 1
+
+Onde se erra: isso só protege essa variável. Outras cópias do endereço
+continuam valendo o que valiam.

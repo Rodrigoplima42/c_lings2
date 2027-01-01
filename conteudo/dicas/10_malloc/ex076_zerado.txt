@@ -1,0 +1,7 @@
+Para saber se 50 caixas de 8 kg passam do limite de 300 kg sem multiplicar, divida:
+cabem 300 / 8 = 37 caixas. 50 é mais que 37.
+~
+O limite aqui é SIZE_MAX. Cabem SIZE_MAX / cada itens. Se quantos for maior do que isso,
+recuse. Antes, garanta que cada não é zero, porque não se divide por zero.
+~
+Fica: if (cada != 0 && quantos > SIZE_MAX / cada) return NULL;

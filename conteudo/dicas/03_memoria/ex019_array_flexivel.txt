@@ -1,0 +1,6 @@
+É um trailer engatado no carro. Na hora de reservar a vaga, alguém mediu só o carro.
+~
+O sizeof do struct conta só os campos com tamanho conhecido, e texto[] vale 0 nele. Some
+o que você vai pôr lá, sem esquecer o '\0'.
+~
+Fica: malloc(sizeof *nova + tamanho + 1)

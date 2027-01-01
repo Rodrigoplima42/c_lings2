@@ -1,0 +1,10 @@
+Para pular de uma linha para a outra, a função precisa saber o comprimento da linha,
+como quem conta passos no escuro. Com int **, ela acha que há uma lista de endereços
+para consultar.
+~
+Um array passado a uma função vira um ponteiro para o primeiro item. Aqui o primeiro
+item é uma linha inteira, um int[3]. Um ponteiro para um array de 5 double seria: double
+(*p)[5]
+~
+O parâmetro fica: int (*matriz)[3]. Os parênteses são necessários: sem eles, seria um
+array de 3 ponteiros.

@@ -1,0 +1,7 @@
+Quem empresta um livro raro quer ouvir "só vou ler" antes de entregar. O texto do main
+foi marcado como algo que não pode mudar, e a função ainda não prometeu nada.
+~
+A promessa faz parte do tipo do parâmetro: const antes do tipo apontado, como em const
+int *notas. Daí em diante, o compilador não deixa a função mudar as notas.
+~
+O primeiro parâmetro fica: const char *texto

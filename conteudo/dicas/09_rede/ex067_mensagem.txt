@@ -1,0 +1,7 @@
+Um texto sem espaços: bomdiatchau. Quem escreveu avisou antes "a primeira tem 7 letras",
+mas quem lê não usou essa informação.
+~
+O segundo argumento numérico do read é o máximo que ele pode trazer. Com 255, vem tudo o
+que houver. O certo é pedir exatamente o que o primeiro byte disse.
+~
+Fica: read(fd, destino, tamanho)

@@ -1,0 +1,26 @@
+Declarar e definir
+
+Declarar é dizer que algo existe e que tipo tem. Definir é criar. Pode-se
+declarar mil vezes, e definir uma só.
+
+- função: o protótipo declara, e o corpo define
+- variável: com extern declara, e sem ele define
+
+    extern int total;
+
+    static int somar_total(int n) { return total += n; }
+
+    int total = 10;
+
+    printf("%d\n", somar_total(5));     // 15
+
+O compilador trabalha em um .c por vez. Quando vê uma declaração, confia e
+deixa um espaço em branco. Quem preenche é o ligador, no fim, e é ele que
+reclama com "multiple definition" ou "undefined reference".
+
+Variáveis globais divididas entre arquivos costumam dar trabalho: qualquer
+lugar pode mudá-las. Um caminho melhor é deixar a variável static no .c e
+oferecer funções, como marcar e ler_pontos.
+
+Onde se erra: pôr extern e valor juntos, extern int x = 0;. O valor faz dela
+uma definição, e o problema volta.

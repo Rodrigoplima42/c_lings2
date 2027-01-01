@@ -1,0 +1,31 @@
+O unsigned dá a volta
+
+Ao contrário do int, um size_t que estoura tem resultado definido: recomeça
+do 0. Isso não derruba o programa, e por isso mesmo é perigoso:
+
+    size_t usado = 64;
+    size_t pedido = SIZE_MAX;
+    printf("%zu\n", usado + pedido);     // 63
+
+Muitas falhas de segurança são isto: um arquivo diz ter um tamanho enorme, a
+conta dá a volta, o programa reserva pouca memória e copia muita.
+
+Subtrair também pode dar a volta, para o outro lado:
+
+    size_t zero = 0;
+    printf("%d\n", zero - 1 == SIZE_MAX);     // 1
+
+Por isso um laço como este nunca acaba, e o gcc não avisa sempre:
+
+    // errado: i >= 0 é sempre verdade em um size_t
+    for (size_t i = n - 1; i >= 0; i--)
+
+Para descer, o costume é comparar antes de diminuir:
+
+    int v[] = {1, 2, 3};
+    int ultimo = 0;
+    for (size_t i = 3; i-- > 0;) ultimo = v[i];
+    printf("%d\n", ultimo);     // 1
+
+Onde se erra: pôr a conta do lado que pode estourar. Deixe o valor que vem de
+fora sozinho em um lado, e as contas com números seus no outro.

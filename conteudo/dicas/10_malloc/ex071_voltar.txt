@@ -1,0 +1,6 @@
+Quem está na porta da casa 12 e quer a caixa de correio dela dá um passo para trás.
+~
+Diminuir 1 de um Bloco * recua um cabeçalho inteiro. Só que dados é um void *, e antes
+precisa ser visto como um Bloco *.
+~
+Fica: return (Bloco *)dados - 1;

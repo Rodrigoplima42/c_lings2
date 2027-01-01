@@ -1,0 +1,7 @@
+É como arrumar uma mala. Se a meia vai antes da caixa grande, sobra um vão ao lado dela
+em que nada cabe. Com as coisas grandes primeiro, as pequenas preenchem o que resta.
+~
+Um double só pode começar em 0, 8, 16... Depois de um bool, que ocupa 1 byte, ficam 7
+vazios até o próximo lugar permitido.
+~
+Do maior para o menor: double altura; int vida; bool vivo;

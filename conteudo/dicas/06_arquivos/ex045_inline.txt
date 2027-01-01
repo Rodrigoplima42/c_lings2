@@ -1,0 +1,7 @@
+Um bilhete diz "a receita completa está no livro", mas ninguém escreveu o livro. Ou se
+escreve o livro, ou cada um leva a sua receita.
+~
+Uma função que é só do próprio arquivo não precisa existir em mais nenhum lugar. Cada .c
+que inclui o .h fica com a sua cópia, e ninguém se choca.
+~
+Fica: static inline int dobro(int n) { return n * 2; }

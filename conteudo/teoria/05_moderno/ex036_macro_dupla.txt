@@ -1,0 +1,32 @@
+Macros que calculam uma vez só
+
+Os parênteses em volta dos argumentos evitam problemas de precedência. Não
+evitam que o argumento seja calculado de novo:
+
+    #define DOBRO(x) ((x) + (x))
+
+    int i = 1;
+    int d = DOBRO(i) * 10;
+    printf("%d\n", d);     // 20
+
+Com DOBRO(i++) seria um comportamento indefinido: duas mudanças em i na mesma
+conta.
+
+As saídas, da melhor para a pior:
+
+- uma função static, se o tipo é um só
+- uma função para cada tipo e um _Generic para escolher
+- um bloco ({ }) com typeof, que só existe no gcc e no clang
+
+O bloco vale o que valer a última linha:
+
+    int quadrado = ({ int n = 7; n * n; });
+    printf("%d\n", quadrado);     // 49
+
+O typeof entrou no C oficial em 2023. Antes, era uma extensão do gcc.
+
+Os nomes x_ e y_, com o traço no fim, evitam bater com uma variável de quem
+chama. Se alguém escrevesse MAIOR(x_, 3), haveria confusão.
+
+Onde se erra: confiar em macros antigas com ++ dentro. Na dúvida, faça o
+incremento em outra linha.

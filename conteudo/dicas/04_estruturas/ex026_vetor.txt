@@ -1,0 +1,8 @@
+Duas vezes nada é nada. Quem começa com o bolso vazio precisa ganhar a primeira moeda
+antes de poder dobrar.
+~
+São dois casos: se ainda não cabe nada, comece com um número pequeno; senão, dobre. Cabe
+em uma linha com condicao ? valor : outro. O teste espera chegar a 128, que é 4 dobrado
+cinco vezes.
+~
+Fica: v->cabem = v->cabem == 0 ? 4 : v->cabem * 2;

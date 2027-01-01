@@ -1,0 +1,35 @@
+X-macros
+
+A lista é uma macro que chama outra, X, ainda sem definição. Cada uso define X
+do seu jeito, chama a lista e apaga X:
+
+    #define FRUTAS X(UVA, 3) X(CAJU, 5) X(MANGA, 4)
+
+    enum {
+    #define X(nome, preco) nome,
+        FRUTAS
+    #undef X
+        QUANTAS
+    };
+
+    static const int precos[] = {
+    #define X(nome, preco) preco,
+        FRUTAS
+    #undef X
+    };
+
+    printf("%d %d\n", QUANTAS, precos[CAJU]);     // 3 5
+
+Dentro de uma macro, # transforma o argumento em texto, e ## cola dois
+pedaços em um nome só:
+
+    #define TEXTO(x) #x
+    #define COLAR(a, b) a##b
+
+    int nota1 = 9;
+    printf("%s %d\n", TEXTO(oi), COLAR(nota, 1));     // oi 9
+
+Usa-se X-macro para códigos de erro, instruções de um interpretador e opções
+de um programa: tudo o que tem um nome, um número e mais alguma coisa.
+
+Onde se erra: esquecer o #undef X. O uso seguinte reclama que X já existe.

@@ -1,0 +1,7 @@
+Passar a água de um balde para um copo: só vai o que cabe no copo. Do copo para o balde,
+só o que havia no copo.
+~
+Nos dois casos, a quantidade é a menor das duas. Dá para escolher com ?:, comparando
+antigo e tamanho.
+~
+Fica: size_t copiar = antigo < tamanho ? antigo : tamanho;

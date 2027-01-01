@@ -1,0 +1,32 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+vigia="$raiz/.cache/vigia.o"
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'python3'. Instale o Python 3.12 ou mais novo." >&2
+    exit 1
+fi
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+    echo "O c_lings2 precisa do Python 3.12 ou mais novo (o seu é o $(python3 -V 2>&1 | cut -d' ' -f2))." >&2
+    exit 1
+fi
+if ! command -v gcc >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'gcc'. Instale o GCC 13 ou mais novo." >&2
+    exit 1
+fi
+versao=$(gcc -dumpversion | cut -d. -f1)
+if [ "$versao" -lt 13 ]; then
+    echo "O c_lings2 precisa do GCC 13 ou mais novo (o seu é o $versao)." >&2
+    exit 1
+fi
+
+# Na primeira vez, e de novo sempre que o vigia mudar.
+if [ ! -f "$vigia" ] || [ -n "$(find "$raiz/lib/vigia.c" -newer "$vigia")" ]; then
+    mkdir -p "$raiz/.cache"
+    if ! gcc -std=gnu17 -O1 -Wall -Wextra -fno-pie -pthread -c "$raiz/lib/vigia.c" -o "$vigia"; then
+        echo "Não consegui compilar o lib/vigia.c." >&2
+        exit 1
+    fi
+fi
+
+PYTHONPYCACHEPREFIX="$raiz/.cache" exec python3 -X utf8 "$raiz/src/main.py" "$@"

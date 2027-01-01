@@ -1,0 +1,7 @@
+Dois amigos no mesmo quarto. Quem vai dormir primeiro não apaga a luz se o outro ainda
+está lendo.
+~
+O contador já diminui direito. Falta olhar para ele: o free só pode acontecer quando ele
+chega a zero.
+~
+Fica: if (d->donos == 0) free(d);

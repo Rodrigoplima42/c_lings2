@@ -1,0 +1,25 @@
+_Generic
+
+É um switch sobre o tipo, resolvido na hora de compilar. Só o ramo escolhido
+entra no programa:
+
+    #define NOME(x) _Generic((x), \
+        int: "int",               \
+        double: "double",         \
+        char: "char",             \
+        default: "outro")
+
+    printf("%s %s\n", NOME(1), NOME(1.0));     // int double
+    printf("%s %s\n", NOME('a'), NOME(1L));    // int outro
+
+Surpresa: 'a' é um int em C. Em C++, é um char.
+
+O costume é escolher uma função e chamá-la fora da lista, como no exercício:
+_Generic(...)(x). Se a chamada ficasse dentro, todos os ramos teriam de fazer
+sentido para x, mesmo os não escolhidos.
+
+É assim que <tgmath.h> faz sqrt servir para float e double, e que o igual
+deste curso sabe como mostrar cada valor. Abra lib/teste.h para ver.
+
+Onde se erra: um const char * e um char * são tipos diferentes na lista. Se
+quiser aceitar os dois, ponha os dois.

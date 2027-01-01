@@ -1,0 +1,26 @@
+O array de ponteiros para função
+
+O nome de uma função, sem os parênteses, é o endereço dela. Como qualquer
+endereço, ele pode ir para uma variável ou para um array:
+
+    static int dobro(int n) { return n * 2; }
+
+    static int triplo(int n) { return n * 3; }
+
+    int (*contas[])(int) = {dobro, triplo};
+    int i = 1;
+    printf("%d %d\n", contas[0](10), contas[i](10));     // 20 30
+
+A declaração imita o uso: contas[i](10) dá um int, então o tipo se escreve
+int (*contas[])(int).
+
+Um typedef deixa isso legível:
+
+    typedef int Conta(int);
+
+    Conta *iguais[] = {dobro, triplo};
+    printf("%d\n", iguais[1](5));     // 15
+
+É assim que se faz um menu, um interpretador ou a tabela de chamadas de um
+sistema operacional, sem um switch enorme. O caro é esquecer de conferir a
+posição: contas[9] chamaria um endereço qualquer.

@@ -1,0 +1,30 @@
+De onde vem a memória
+
+O malloc compra no atacado e vende no varejo. O fornecedor é o sistema, com
+duas chamadas:
+
+- sbrk empurra o fim da área de dados do programa. É contínua, e antiga
+- mmap entrega páginas em um lugar qualquer
+
+As páginas têm 4 KB, então pedir 10 bytes por vez ao sistema seria absurdo, e
+lento. Os alocadores pedem 64 KB ou mais e repartem.
+
+    void *p = mmap(NULL, 1 << 16, PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    printf("%d\n", p != MAP_FAILED);              // 1
+    printf("%ld\n", sysconf(_SC_PAGESIZE));       // 4096
+    printf("%d\n", (int)((uintptr_t)p % 4096));   // 0
+    munmap(p, 1 << 16);
+
+O endereço que vem do mmap é sempre múltiplo de uma página, então o
+alinhamento da área está garantido.
+
+O Linux entrega a página só quando ela é tocada pela primeira vez. Por isso um
+malloc de 1 GB dá certo na hora, e o programa só ocupa memória de verdade
+conforme usa.
+
+Para pedidos muito grandes, a glibc faz um mmap só para aquele bloco, e o free
+o devolve logo ao sistema.
+
+Onde se erra: supor que duas chamadas seguidas ao mmap dão endereços seguidos.
+Às vezes dão, e o defeito só aparece no dia em que não dão.

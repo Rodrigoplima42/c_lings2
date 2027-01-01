@@ -1,0 +1,30 @@
+Os passos de um servidor
+
+- socket: cria o descritor
+- bind: escolhe o endereço e a porta
+- listen: avisa que vai receber ligações
+- accept: espera um cliente e devolve um descritor só para ele
+- read e write: conversa
+- close: desliga
+
+Do lado do cliente são só socket, connect e a conversa.
+
+A porta 0, usada no exercício, pede ao sistema uma que esteja livre:
+
+    int s = socket(AF_INET, SOCK_STREAM, 0);
+    struct sockaddr_in e = {.sin_family = AF_INET};
+    socklen_t n = sizeof e;
+    bind(s, (struct sockaddr *)&e, sizeof e);
+    getsockname(s, (struct sockaddr *)&e, &n);
+    printf("%d\n", ntohs(e.sin_port) > 1023);     // 1
+    close(s);
+
+INADDR_LOOPBACK, o 127.0.0.1, é o próprio computador: ninguém de fora alcança.
+Para aceitar todos, usa-se INADDR_ANY.
+
+Um servidor de verdade fica em um laço de accept. Para vários clientes, uma
+thread por cliente é o mais simples. Os que atendem milhares usam uma thread
+só e o epoll, que avisa quais conexões têm algo para ler.
+
+Onde se erra: reiniciar o servidor e receber "Address already in use". A porta
+fica presa por um minuto. A opção SO_REUSEADDR, antes do bind, resolve.

@@ -1,0 +1,7 @@
+Com 6 cartas e 4 gavetas, alguma gaveta guarda mais de uma. Quem põe a carta nova não
+pode jogar fora as que já estavam ali.
+~
+O novo vira o primeiro da lista. O segundo passa a ser quem era o primeiro até agora, e
+*topo ainda aponta para ele.
+~
+Fica: novo->proximo = *topo;

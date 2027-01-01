@@ -1,0 +1,7 @@
+Derrubada a parede entre o quarto 1 e o 2, a porta seguinte do corredor é a do 3. O
+corredor ainda diz que é a do 2, que não existe mais.
+~
+É o mesmo que tirar um nó de uma lista ligada: quem vinha depois do vizinho passa a vir
+depois de b.
+~
+Fica: b->proximo = vizinho->proximo;

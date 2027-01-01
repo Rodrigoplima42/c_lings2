@@ -1,0 +1,30 @@
+O que o realloc tenta antes de copiar
+
+Copiar é o último recurso. Um realloc bom tenta, nesta ordem:
+
+- o bloco já tem espaço, por causa do arredondamento: não faz nada
+- o vizinho da direita está livre e basta: junta os dois, no mesmo lugar
+- pede outro, copia e devolve o antigo
+
+Por isso o endereço às vezes muda e às vezes não. Nunca conte com nenhum dos
+dois.
+
+    char *p = realloc(NULL, 4);
+    strcpy(p, "oi");
+    p = realloc(p, 1000);
+    printf("%s\n", p);     // oi
+    free(p);
+
+Para blocos enormes, a glibc pede ao Linux que mude as páginas de endereço,
+com mremap, sem copiar um byte.
+
+O costume perigoso é este:
+
+    // errado: se falhar, o endereço antigo se perde
+    p = realloc(p, novo_tamanho);
+
+Quando o realloc devolve NULL, o bloco antigo continua vivo. O certo é guardar
+em outra variável, conferir, e só então trocar.
+
+Onde se erra: realloc(p, 0). Cada sistema faz uma coisa, e o C de 2023 o
+declarou indefinido. Use free.

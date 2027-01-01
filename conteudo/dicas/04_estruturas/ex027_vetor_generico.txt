@@ -1,0 +1,7 @@
+Em uma rua com casas de 8 metros, a casa 2 não fica a 2 metros da esquina.
+~
+Em um array comum, o compilador multiplica sozinho, porque conhece o tipo. Um char *
+anda de 1 em 1, e aqui a multiplicação é por sua conta. O tamanho de cada item está
+guardado no vetor.
+~
+Fica: return v->dados + i * v->tamanho_item;

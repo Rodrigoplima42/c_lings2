@@ -1,0 +1,28 @@
+Descritores
+
+Por baixo de fopen, printf e companhia, o Linux trabalha com números. Todo
+programa já nasce com três: 0 é a entrada, 1 a saída e 2 a saída de erros.
+Quem chega depois ganha o menor número livre:
+
+    int a = open("/dev/null", O_RDONLY);
+    close(a);
+    int b = open("/dev/null", O_RDONLY);
+    printf("%d\n", a == b);     // 1
+    close(b);
+
+Os pedidos mais comuns do open:
+
+- O_RDONLY, O_WRONLY ou O_RDWR: um deles é obrigatório
+- O_CREAT: cria se não existir, e aí o terceiro argumento diz as permissões
+- O_TRUNC: esvazia
+- O_APPEND: cada write vai para o fim, mesmo com vários programas escrevendo
+- O_EXCL, com O_CREAT: falha se já existir
+
+O fopen com "w" é o mesmo que os três do exercício. O fopen guarda os dados em
+um espaço na memória e faz menos pedidos ao sistema. O write vai direto.
+
+0644 começa com zero porque está na base 8: o dono lê e escreve, e os outros
+só leem.
+
+Onde se erra: usar O_CREAT sem o terceiro argumento. As permissões saem de
+lixo da memória.

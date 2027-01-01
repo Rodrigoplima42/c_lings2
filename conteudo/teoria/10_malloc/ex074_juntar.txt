@@ -1,0 +1,23 @@
+Fragmentação
+
+Imagine dez blocos livres de 100 bytes, separados por blocos em uso. Há mil
+bytes livres, e um pedido de 200 falha. É a fragmentação externa, e é por
+causa dela que um programa que roda por meses pode ficar sem memória.
+
+Juntar vizinhos livres não resolve tudo, mas ajuda muito. E o cabeçalho do
+vizinho também vira espaço:
+
+    size_t a = 32, b = 64, cabecalho = 32;
+    printf("%zu\n", a + cabecalho + b);     // 128
+
+Em linguagens com coletor de lixo, como Java e C#, o sistema pode mudar os
+objetos de lugar e fechar todos os buracos. Em C não dá: o programa guarda os
+endereços, e ninguém sabe quais variáveis teriam de ser atualizadas.
+
+Dois costumes que diminuem o problema:
+
+- arenas e pools, que você já fez, para coisas pequenas ou de vida curta
+- pedir de uma vez o que vai ser usado junto
+
+Onde se erra: juntar um bloco livre com um em uso. Os dados de alguém passam a
+fazer parte de um bloco que será entregue a outro.

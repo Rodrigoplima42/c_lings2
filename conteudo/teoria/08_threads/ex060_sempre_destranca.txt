@@ -1,0 +1,35 @@
+Uma entrada, uma saída
+
+Em C++ ou em Rust, a fechadura se abre sozinha no fim do bloco. Em C, é
+preciso cuidar de cada caminho. Há três costumes:
+
+- uma saída só, com o resultado em uma variável, como aqui
+- goto fim, com o unlock na limpeza
+- uma função que só tranca, chama outra que faz o trabalho, e destranca
+
+O terceiro é o mais seguro, porque a de dentro pode ter quantos return quiser:
+
+    static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+    static int vagas = 1;
+
+    static bool ocupar_trancado(void) {
+        if (vagas == 0) return false;
+        vagas--;
+        return true;
+    }
+
+    static bool ocupar(void) {
+        pthread_mutex_lock(&m);
+        bool deu = ocupar_trancado();
+        pthread_mutex_unlock(&m);
+        return deu;
+    }
+
+    printf("%d\n", ocupar());     // 1
+    printf("%d\n", ocupar());     // 0
+
+O mutex comum não deixa a mesma thread trancá-lo duas vezes: ela esperaria por
+si mesma. Por isso a versão "trancado" não tranca de novo.
+
+Onde se erra: chamar, com a porta trancada, uma função que também tranca a
+mesma porta. Ou chamar uma função de outra pessoa, que não se sabe o que faz.
