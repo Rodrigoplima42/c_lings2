@@ -18,8 +18,22 @@ incompleto: você conserta, salva e vê o resultado na hora. No fim, você monta
 >   de Rust que deram origem à ideia. Este projeto não é oficial nem tem ligação
 >   com ele.
 
-Precisa do GCC 13 ou mais novo e do Python 3.12 ou mais novo, que faz o próprio
-c_lings2 funcionar. Não há mais nada para instalar.
+## O que instalar
+
+| Programa | Para quê | Confira com |
+|----------|----------|-------------|
+| **GCC 13** ou mais novo | compila os exercícios | `gcc --version` |
+| **Python 3.12** ou mais novo | faz o programa do curso funcionar | `python3 --version` |
+
+No Fedora:
+
+```sh
+sudo dnf install gcc python3
+```
+
+Em outra distribuição, instale os mesmos programas pelo gerenciador de pacotes e
+confira a versão. Se a de lá for mais antiga, veja [como instalar a nova](https://gcc.gnu.org/).
+Não há mais nenhuma dependência.
 
 ## Como usar
 
